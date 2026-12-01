@@ -94,16 +94,32 @@
 .proposal-public.sbut-public .bd2-ft-sites a { color: #BFD8CA; font-size: .95rem; text-decoration: none; }
 .proposal-public.sbut-public .bd2-ft-sites a:hover { color: var(--ft-gold); }
 
-/* Thanh liên hệ dưới cùng, ngăn cách bằng đường chân trời sáng */
+/* Cụm địa chỉ dưới cùng, ngăn cách bằng đường chân trời sáng. Các dòng liên hệ ở .bd2-ft-contact; có link bản đồ (.has-map) thì
+   các dòng xếp dọc bên trái và khung bản đồ Google (.bd2-ft-map) nằm ở góc phải. */
 .bd2-ft-bar {
   position: relative;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-items: center;
-  justify-content: space-between;
-  gap: 10px clamp(20px, 3vw, 44px);
-  padding-block: 24px 28px;
+  gap: 24px clamp(24px, 3.5vw, 56px);
+  padding-block: clamp(34px, 3.6vw, 50px) clamp(36px, 4vw, 56px);
 }
+.bd2-ft-bar.has-map { grid-template-columns: minmax(0, 1fr) minmax(300px, 460px); }
+.bd2-ft-contact { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px clamp(20px, 3vw, 44px); min-width: 0; }
+.bd2-ft-bar.has-map .bd2-ft-contact { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; justify-content: center; gap: 14px; }
+.bd2-ft-bar.has-map .bd2-ft-address { flex: none; }
+.bd2-ft-bar.has-map .bd2-ft-copy { width: 100%; margin-top: 6px; padding: 16px 0 0; border-top: 1px solid rgba(255, 255, 255, .22); border-left: 0; }
+/* Khung bản đồ: bo ngoài = bo trong + padding + viền (chuẩn bo góc lồng nhau). */
+.bd2-ft-map {
+  --map-r-in: 10px;
+  --map-pad: 6px;
+  padding: var(--map-pad);
+  border: 1px solid rgba(242, 212, 138, .5);
+  border-radius: calc(var(--map-r-in) + var(--map-pad) + 1px);
+  background: rgba(255, 255, 255, .06);
+  box-shadow: 0 18px 40px -24px rgba(0, 0, 0, .7);
+}
+.bd2-ft-map iframe { display: block; width: 100%; height: clamp(200px, 15vw, 240px); border: 0; border-radius: var(--map-r-in); background: #0E2A23; }
 .bd2-ft-bar:before {
   content: '';
   position: absolute;
@@ -116,16 +132,21 @@
   box-shadow: 0 0 22px rgba(142, 240, 180, .55);
 }
 .bd2-ft-bar:after { content: ''; position: absolute; inset: 2px -50vw 0; z-index: -1; background: rgba(6, 26, 21, .55); }
-.bd2-ft-info { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0; color: #fff; font-size: 1rem; font-weight: 600; line-height: 1.5; }
+.bd2-ft-info { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 4px 10px; margin: 0; color: #fff; font-size: 1rem; font-weight: 600; line-height: 1.5; }
 .bd2-ft-info b { font-weight: 800; }
 .bd2-ft-info i { color: var(--ft-gold); font-size: 1.4rem; line-height: 1; }
 .proposal-public.sbut-public .bd2-ft-info a { color: #fff; text-decoration: none; }
 .proposal-public.sbut-public .bd2-ft-info a:hover { color: var(--ft-gold); }
-.bd2-ft-address { flex: 1 1 340px; }
+.bd2-ft-address { flex: 1 1 340px; flex-wrap: nowrap; }
+.bd2-ft-address > span { min-width: 0; }
 .bd2-ft-copy { gap: 4px 20px; color: #D5E3DA; font-weight: 500; }
 
 @media (min-width: 1100px) {
   .bd2-ft-copy { padding-left: clamp(20px, 3vw, 44px); border-left: 1px solid rgba(255, 255, 255, .35); }
+}
+@media (max-width: 900px) {
+  .bd2-ft-bar.has-map { grid-template-columns: minmax(0, 1fr); }
+  .bd2-ft-map iframe { height: 240px; }
 }
 @media (max-width: 1000px) {
   .bd2-ft-top { grid-template-columns: repeat(3, minmax(0, 1fr)); }

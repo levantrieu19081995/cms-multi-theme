@@ -105,7 +105,7 @@ final class HomepageCoreTest extends TestCase
     {
         $registry = $this->registry();
         $this->assertSame([], $registry->selfCheck());
-        $this->assertCount(24, $registry->definitions());
+        $this->assertCount(26, $registry->definitions());
         $this->assertSame(['default', 'nam-binh-duong', 'ban-de-an', 'bandean-v2'], array_keys($registry->layouts()));
     }
 

@@ -31,10 +31,11 @@ final class HomepageDataNeeds
 
     /** Khóa Definition => các nhóm cụm đó có thể đọc. */
     private const BY_DEFINITION = [
-        'hero' => ['banners', 'statistics'], // bandean-v2 đặt các con số nổi bật ngay trên banner
+        'hero' => ['banners'],
         'notice-ticker' => ['notices'],
         'article-list' => ['news', 'events', 'notices'],
         'information' => ['notices'],
+        'important-notices' => [], // tự truy vấn trong ImportantNoticesBlock::resolve()
         'documents' => ['documents'],
         'schedules-trace' => ['schedules'],
         'trace' => ['schedules'],
@@ -50,6 +51,7 @@ final class HomepageDataNeeds
         'support' => [],
         'statistics' => ['statistics'],
         'section' => ['links', 'sections'],
+        'recruitment' => ['sections'],
         'shortcuts' => [],
         'audience-links' => [],
         'quick-links' => [],

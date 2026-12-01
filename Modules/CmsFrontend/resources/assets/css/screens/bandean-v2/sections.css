@@ -1083,3 +1083,147 @@
 .bd2-adm-go .bd2-chev, .bd2-aud-go.bd2-chev, .bd2-flow-caption .bd2-chev { --chev: 10px; }
 .proposal-public.sbut-public button.bd2-chev { display: inline-grid; place-items: center; line-height: 0; }
 .proposal-public.sbut-public .bd2-hero .slide-arrows button.bd2-chev { display: grid; }
+
+/* ================= Thông báo quan trọng (#thong-bao; components/home/important-notices.blade.php) =================
+   Ba cột: thông báo lớn | hai thông báo vừa | cột "Thông báo mới" (ảnh nhỏ + tiêu đề). Thiếu cột nào thì lưới tự co (.no-middle / .no-aside). */
+.bd2-notices-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) minmax(0, .9fr);
+  gap: clamp(20px, 2.4vw, 36px);
+  align-items: start;
+  margin-top: clamp(22px, 3vw, 36px);
+}
+.bd2-notices-grid.no-middle { grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); }
+.bd2-notices-grid.no-aside { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); }
+.bd2-notices-grid.no-middle.no-aside { grid-template-columns: minmax(0, 1fr); max-width: 860px; }
+.bd2-notices-media {
+  display: grid;
+  aspect-ratio: 16 / 9;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #E6F3EE, #F3F7F2);
+  color: #8CCAB1;
+  font-size: 2.4rem;
+}
+.bd2-notices-lead .bd2-notices-media { aspect-ratio: 16 / 10; }
+.proposal-public.sbut-public .bd2-notices-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 300ms ease; }
+.bd2-notices-lead:hover .bd2-notices-media img, .bd2-notices-card:hover .bd2-notices-media img { transform: scale(1.03); }
+.bd2-notices-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 16px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #075831;
+  color: #fff;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+.proposal-public.sbut-public .bd2-notices-lead h3 { margin: 12px 0 0; color: #0B3B24; font-size: clamp(1.5rem, 2.6vw, 2.4rem); font-weight: 800; letter-spacing: -.005em; line-height: 1.18; }
+.proposal-public.sbut-public .bd2-notices-card h3 { margin: 6px 0 0; color: #0B3B24; font-size: clamp(1.05rem, 1.4vw, 1.25rem); font-weight: 800; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.proposal-public.sbut-public .bd2-notices-lead h3 a, .proposal-public.sbut-public .bd2-notices-card h3 a { color: inherit; text-decoration: none; }
+.proposal-public.sbut-public .bd2-notices-lead h3 a:hover, .proposal-public.sbut-public .bd2-notices-card h3 a:hover { color: #0A6B3D; }
+.proposal-public.sbut-public .bd2-notices-text { margin: 10px 0 0; color: #5D6C63; font-size: .95rem; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.bd2-notices-card .bd2-notices-text { -webkit-line-clamp: 2; line-clamp: 2; }
+.bd2-notices-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px; margin-top: 16px; }
+.bd2-notices-foot time { display: inline-flex; align-items: center; gap: 6px; color: #5D6C63; font-size: .82rem; }
+.proposal-public.sbut-public .bd2-notices-more { display: inline-flex; align-items: center; gap: 6px; color: #075831; font-size: .88rem; font-weight: 700; text-decoration: none; }
+.proposal-public.sbut-public .bd2-notices-more:hover { color: #0A6B3D; }
+.bd2-notices-more i { transition: transform 200ms ease; }
+.bd2-notices-more:hover i { transform: translateX(3px); }
+.bd2-notices-middle { display: grid; gap: clamp(20px, 2vw, 28px); }
+.bd2-notices-tag { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: 12px; color: #0A6B3D; font-size: .72rem; font-weight: 700; letter-spacing: .03em; text-transform: uppercase; }
+.bd2-notices-tag time { color: #7C8A82; font-weight: 600; letter-spacing: 0; }
+.bd2-notices-aside { padding-left: clamp(16px, 2vw, 28px); border-left: 1px solid rgba(7, 88, 49, .15); }
+.proposal-public.sbut-public .bd2-notices-aside-title { position: relative; margin: 0 0 6px; padding-bottom: 12px; color: #075831; font-size: 1.35rem; font-weight: 800; line-height: 1.2; }
+.bd2-notices-aside-title:after { content: ''; position: absolute; left: 0; bottom: 0; width: 56px; height: 3px; border-radius: 3px; background: #075831; }
+.proposal-public.sbut-public .bd2-notices-aside ul { margin: 0; padding: 0; list-style: none; }
+.bd2-notices-aside li + li { border-top: 1px solid rgba(7, 88, 49, .12); }
+.proposal-public.sbut-public .bd2-notices-row { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 14px; align-items: center; padding: 14px 0; color: inherit; text-decoration: none; }
+.bd2-notices-thumb { display: grid; aspect-ratio: 3 / 2; place-items: center; overflow: hidden; border-radius: 8px; background: linear-gradient(135deg, #E6F3EE, #F3F7F2); color: #8CCAB1; font-size: 1.2rem; }
+.proposal-public.sbut-public .bd2-notices-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.bd2-notices-row-title { color: #0B3B24; font-size: .9rem; font-weight: 600; line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.bd2-notices-row:hover .bd2-notices-row-title { color: #0A6B3D; }
+.bd2-notices-row-body time { display: block; margin-top: 4px; color: #7C8A82; font-size: .75rem; }
+@media (max-width: 1100px) {
+  .bd2-notices-grid, .bd2-notices-grid.no-middle, .bd2-notices-grid.no-aside { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
+  .bd2-notices-grid.no-middle.no-aside { grid-template-columns: minmax(0, 1fr); }
+  .bd2-notices-aside { grid-column: 1 / -1; padding-left: 0; border-left: 0; }
+  .proposal-public.sbut-public .bd2-notices-aside ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+  .bd2-notices-aside li + li { border-top: 0; }
+  .bd2-notices-aside li { border-bottom: 1px solid rgba(7, 88, 49, .12); }
+}
+@media (max-width: 720px) {
+  .bd2-notices-grid, .bd2-notices-grid.no-middle, .bd2-notices-grid.no-aside { grid-template-columns: minmax(0, 1fr); }
+  .proposal-public.sbut-public .bd2-notices-aside ul { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .proposal-public.sbut-public .bd2-notices-media img, .bd2-notices-more i { transition: none; }
+  .bd2-notices-lead:hover .bd2-notices-media img, .bd2-notices-card:hover .bd2-notices-media img, .bd2-notices-more:hover i { transform: none; }
+}
+
+/* ================= Tuyển dụng nhân sự (#tuyen-dung-nhan-su; components/home/recruitment.blade.php) =================
+   Đầu cụm dùng chung .bd2-list-head; nền TRẮNG để tách khỏi cụm nền xanh liền trước. Trái: ba giá trị; phải: thẻ vị trí đang tuyển (2 cột). */
+.proposal-public.sbut-public .bd2-recruit { background: #fff; }
+.bd2-recruit-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, .8fr) minmax(0, 1.2fr);
+  gap: clamp(24px, 3vw, 48px);
+  align-items: start;
+  margin-top: clamp(22px, 3vw, 36px);
+}
+.proposal-public.sbut-public .bd2-recruit-values { display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.bd2-recruit-value {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 20px 22px;
+  border: 1px solid rgba(7, 88, 49, .08);
+  border-radius: 16px;
+  background: #F3F8F4;
+}
+.bd2-recruit-num { display: grid; width: 52px; height: 52px; place-items: center; border-radius: 12px; background: #075831; color: #FFD88C; font-size: 1.05rem; font-weight: 800; }
+.proposal-public.sbut-public .bd2-recruit-value h3 { margin: 0 0 4px; color: #075831; font-size: 1.05rem; font-weight: 800; line-height: 1.3; }
+.proposal-public.sbut-public .bd2-recruit-value p { margin: 0; color: #5D6C63; font-size: .9rem; line-height: 1.55; }
+.bd2-recruit-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.proposal-public.sbut-public .bd2-recruit-job {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+  padding: 20px 18px 20px 22px;
+  border: 1px solid rgba(7, 88, 49, .12);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 16px 34px -24px rgba(7, 88, 49, .45);
+  color: inherit;
+  text-decoration: none;
+  transition: border-color 200ms ease, box-shadow 200ms ease, transform 200ms ease;
+}
+.proposal-public.sbut-public .bd2-recruit-job:hover { border-color: rgba(7, 88, 49, .3); box-shadow: 0 22px 40px -22px rgba(7, 88, 49, .55); transform: translateY(-3px); }
+.bd2-recruit-body { display: flex; min-width: 0; flex-direction: column; }
+.bd2-recruit-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
+.bd2-recruit-meta time { color: #7C8A82; font-size: .8rem; font-weight: 600; }
+.proposal-public.sbut-public .bd2-recruit-job h3 { margin: 10px 0 0; color: #075831; font-size: clamp(1rem, 1.3vw, 1.1rem); font-weight: 800; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.bd2-recruit-job .bd2-card-text { margin-top: 8px; }
+.bd2-recruit-arrow { display: grid; width: 36px; height: 36px; place-items: center; border: 1px solid rgba(7, 88, 49, .2); border-radius: 50%; color: #075831; font-size: 1.1rem; transition: background-color 200ms ease, color 200ms ease; }
+.bd2-recruit-job:hover .bd2-recruit-arrow { background: #075831; color: #fff; }
+.bd2-recruit-list > .bd2-empty { grid-column: 1 / -1; border: 1px dashed rgba(7, 88, 49, .25); border-radius: 16px; background: #FDFBF6; }
+@media (max-width: 1000px) {
+  .bd2-recruit-layout { grid-template-columns: minmax(0, 1fr); }
+  .proposal-public.sbut-public .bd2-recruit-values { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .bd2-recruit-value { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 720px) {
+  .proposal-public.sbut-public .bd2-recruit-values, .bd2-recruit-list { grid-template-columns: minmax(0, 1fr); }
+  .bd2-recruit-value { grid-template-columns: 52px minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .proposal-public.sbut-public .bd2-recruit-job, .bd2-recruit-arrow { transition: none; }
+  .proposal-public.sbut-public .bd2-recruit-job:hover { transform: none; }
+}

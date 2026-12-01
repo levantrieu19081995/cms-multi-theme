@@ -7,6 +7,7 @@ return [
         'notice-ticker' => ['name' => 'Latest notice ticker', 'description' => 'The newest notice below the banner, taken from the homepage notice category.'],
         'article-list' => ['name' => 'Featured news', 'description' => 'Posts switched on as "Show on homepage" in the news list.'],
         'information' => ['name' => 'Notices', 'description' => 'Latest posts of the notice category.'],
+        'important-notices' => ['name' => 'Important notices', 'description' => 'One large and two medium notices (posts with "Show on homepage" first) plus a column of the latest notices of one category.'],
         'documents' => ['name' => 'Documents', 'description' => 'Documents as a large block of their own, filtered by document type or group.'],
         'schedules-trace' => ['name' => 'Work schedules', 'description' => 'Two work-schedule categories (department leaders, board of directors).'],
         'trace' => ['name' => 'Traceability', 'description' => 'Two traceability portals: title, caption, link and image.'],
@@ -22,6 +23,7 @@ return [
         'support' => ['name' => 'Support and advice', 'description' => 'Ask a question (Q&A) and contact for advice (when the Contact feature is on).'],
         'statistics' => ['name' => 'Key figures', 'description' => 'Four key figures entered in Homepage settings.'],
         'shortcuts' => ['name' => 'Top shortcuts', 'description' => 'Shortcuts taken from the main menu of the website.'],
+        'recruitment' => ['name' => 'Recruitment', 'description' => 'Latest posts of the recruitment category (up to 4 positions) with three reasons to work at the University.'],
         'section' => ['name' => 'Category block', 'description' => 'Latest posts of one category (introduction, programmes, research, admissions, projects...).'],
         'audience-links' => ['name' => 'Audience links', 'description' => 'Links for each user group, declared in the theme configuration.'],
         'quick-links' => ['name' => 'Feature shortcuts', 'description' => 'Strip of shortcuts to Documents, Photo library, Services and Q&A.'],
@@ -39,6 +41,9 @@ return [
         'events_link' => 'Manage events', 'examples_link' => 'Manage role models', 'gallery_link' => 'Manage photo library', 'video_link' => 'Manage videos',
         'partners_link' => 'Manage partners', 'services_link' => 'Manage services', 'support_link' => 'Manage Q&A', 'statistics_link' => 'Enter key figures', 'menu_link' => 'Manage menus',
         'section_category' => 'Category', 'section_category_help' => 'Leave empty to use the theme default category.',
+        'important_notices_category' => 'Notice category', 'important_notices_category_help' => 'Nothing chosen = the block is not shown on the homepage. The three large slots prefer posts with "Show on homepage".',
+        'recruitment_category' => 'Recruitment category', 'recruitment_category_help' => 'Leave empty to use the category with the slug "tuyen-dung-nhan-su".',
+        'important_notices_link' => 'Manage posts (turn on "Show on homepage" to put a notice in a large slot)',
     ],
 
     'settings' => [

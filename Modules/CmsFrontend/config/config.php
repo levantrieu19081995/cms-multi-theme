@@ -12,6 +12,14 @@ return [
         'zalo' => env('CMS_ZALO_URL'),
         'messenger' => env('CMS_MESSENGER_URL'),
     ],
+    // Header temperature of the `default` theme (Support\Weather, Open-Meteo: free, no key). Point is Ninh Kiều, Cần Thơ.
+    'weather' => [
+        'enabled' => env('CMS_WEATHER_ENABLED', true),
+        'label' => env('CMS_WEATHER_LABEL', 'Cần Thơ'),
+        'latitude' => (float) env('CMS_WEATHER_LATITUDE', 10.0341),
+        'longitude' => (float) env('CMS_WEATHER_LONGITUDE', 105.7882),
+        'cache_minutes' => (int) env('CMS_WEATHER_CACHE_MINUTES', 30),
+    ],
     // Main menu icons: keyword in the slugged item title => Remix Icon class (first match wins).
     'menu_icons' => [
         'trang-chu' => 'ri-home-5-fill',

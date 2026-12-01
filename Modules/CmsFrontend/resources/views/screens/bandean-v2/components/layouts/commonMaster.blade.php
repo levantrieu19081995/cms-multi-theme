@@ -16,10 +16,11 @@
     $isFront = ($isFront ?? '') == true ? 'Front' : '';
     $contentLayout = isset($container) ? ($container === 'container-xxl' ? 'layout-compact' : 'layout-wide') : '';
 
-    $cmsMetaTitle = trim($__env->yieldContent('title', __('frontend.brand.name_ban_de_an')))
-        ?: __('frontend.brand.name_ban_de_an');
-    $cmsMetaDescription = trim(strip_tags($__env->yieldContent('description', __('frontend.brand.name_ban_de_an'))))
-        ?: __('frontend.brand.name_ban_de_an');
+    // Tên trang và mô tả mặc định: "Cài đặt chung" (Tiêu đề trang web / Dòng mô tả, theo ngôn ngữ của trang); ô trống thì dùng chữ của theme.
+    $cmsSiteName = \Modules\CmsFrontend\Support\Brand::setting('web_title') ?? __('frontend.brand.name_ban_de_an');
+    $cmsSiteDescription = \Modules\CmsFrontend\Support\Brand::setting('web_description') ?? $cmsSiteName;
+    $cmsMetaTitle = trim($__env->yieldContent('title', $cmsSiteName)) ?: $cmsSiteName;
+    $cmsMetaDescription = trim(strip_tags($__env->yieldContent('description', $cmsSiteDescription))) ?: $cmsSiteDescription;
     // Article pages: the SEO title/description entered for the language of the page (post_translations) win over the defaults.
     $cmsSeoPost = isset($post) && $post instanceof \App\Models\Post ? $post : null;
     $cmsSeoText = $cmsSeoPost?->translation(app()->getLocale());
@@ -52,17 +53,17 @@
         content="width=device-width, initial-scale=1" />
 
     <title>{{ $cmsMetaTitle }} |
-        {{ __('frontend.brand.name_ban_de_an') }}
+        {{ $cmsSiteName }}
     </title>
     <meta name="description" content="{{ $cmsMetaDescription }}">
     <meta name="keywords" content="{{ $__env->yieldContent('keywords', __('pages.ban_de_an_nam_binh_duong_de_an_du_an_tai_lieu')) }}">
-    <meta name="author" content="{{ __('frontend.brand.name_ban_de_an') }}">
+    <meta name="author" content="{{ $cmsSiteName }}">
 
     <meta name="DC.Title" content="{{ $cmsMetaTitle }}">
-    <meta name="DC.Creator" content="{{ __('frontend.brand.name_ban_de_an') }}">
+    <meta name="DC.Creator" content="{{ $cmsSiteName }}">
     <meta name="DC.Date" scheme="W3CDTF" content="{{ $__env->yieldContent('date', now()->format('Y-m-d\TH:i:s')) }}">
     <meta name="DC.Publisher"
-        content="{{ __('frontend.brand.name_ban_de_an') }}">
+        content="{{ $cmsSiteName }}">
     <meta name="DC.Description" content="{{ $cmsMetaDescription }}">
     <meta name="DC.Identifier" content="{{ $cmsMetaUrl }}">
     <meta name="DC.Language" content="{{ config('locales.dc_language.'.app()->getLocale(), app()->getLocale()) }}">
@@ -88,7 +89,7 @@
     <meta property="og:url" content="{{ $cmsMetaUrl }}">
     <meta property="og:type" content="{{ $cmsMetaType }}">
     <meta property="og:site_name"
-        content="{{ __('frontend.brand.name_ban_de_an') }}">
+        content="{{ $cmsSiteName }}">
     @hasSection('article-published-time')
         <meta property="article:published_time" content="@yield('article-published-time')">
     @endif

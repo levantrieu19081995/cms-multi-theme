@@ -124,6 +124,14 @@
 }
 .proposal-public.sbut-public .bd2-hero h1 em,
 .proposal-public.sbut-public .bd2-hero .sbut-hero-heading em { color: var(--bd2-gold-soft); }
+/* Tiêu đề một dòng (slide không có dòng nhấn): bỏ giới hạn 13em để nằm trên một hàng ở máy tính; điện thoại vẫn tự xuống dòng. */
+.proposal-public.sbut-public .bd2-hero h1.is-one-line,
+.proposal-public.sbut-public .bd2-hero .sbut-hero-heading.is-one-line { max-width: none; font-size: clamp(1.8rem, 3.1vw, 3rem); text-wrap: balance; }
+.bd2-hero h1.is-one-line > span { white-space: nowrap; }
+@media (min-width: 1024px) {
+  .proposal-public.sbut-public .bd2-hero h1.is-one-line,
+  .proposal-public.sbut-public .bd2-hero .sbut-hero-heading.is-one-line { white-space: nowrap; }
+}
 .proposal-public.sbut-public .bd2-hero p { max-width: 26em; color: #eaf3ec; font-size: clamp(.9rem, 1.1vw, 1.02rem); line-height: 1.7; }
 
 .proposal-public.sbut-public .bd2-hero .btn.gold {
@@ -207,25 +215,6 @@
 .proposal-public.sbut-public .bd2-hero .slide-arrows button { width: 28px; height: 28px; border: 1.5px solid #fff; border-radius: 50%; line-height: 1; }
 .proposal-public.sbut-public .bd2-hero .slide-arrows button:hover { background: rgba(255, 255, 255, .2); }
 
-/* Các con số nổi bật nằm trên banner. */
-.bd2-hero-stats {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  width: min(860px, calc(100% - 40px));
-  margin: 0 auto clamp(24px, 3vw, 44px);
-  padding: 22px 28px;
-  border: 1px solid var(--bd2-glass-line);
-  border-radius: 44px;
-  background: linear-gradient(135deg, rgba(7, 60, 35, .66), rgba(7, 88, 49, .5));
-  box-shadow: 0 24px 60px -28px rgba(var(--bd2-glow-green-rgb, 51, 255, 172), .5), 0 0 0 1px rgba(255, 255, 255, .06) inset;
-  color: #fff;
-  text-align: center;
-}
-.bd2-stat { display: grid; gap: 4px; align-content: center; padding-inline: 10px; }
-.bd2-stat strong { font-size: clamp(1.9rem, 3.4vw, 2.9rem); font-weight: 800; letter-spacing: -.01em; line-height: 1.05; text-shadow: 0 2px 14px rgba(7, 88, 49, .55); }
-.bd2-stat > span { font-size: clamp(.72rem, .9vw, .84rem); font-weight: 500; line-height: 1.35; }
 
 /* ================= Menu chính (dưới banner) ================= */
 .proposal-public.sbut-public .quick-links:has(>.sbut-shortcut-inner) {
@@ -294,7 +283,6 @@
   .bd2-hero .sbut-reference-slide { position: relative; inset: auto; }
   .proposal-public.sbut-public .bd2-hero .hero-content { height: auto; padding-bottom: 28px; }
   .proposal-public.sbut-public .bd2-hero .hero-image { min-height: 100%; }
-  .bd2-hero-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 0; border-radius: 28px; padding: 18px 12px; }
 }
 @media (max-width: 760px) {
   /* Chữ không nhỏ hơn mức tối thiểu nên tên trường không còn vừa chung một hàng với nút: tên trường một hàng riêng, các nút xuống hàng dưới bên phải. */

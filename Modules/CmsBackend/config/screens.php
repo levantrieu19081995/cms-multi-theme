@@ -72,19 +72,20 @@ return [
         'bandean-v2' => [
             'label' => 'Ban Đề án v2',
             'surfaces' => ['public'],
-            'version' => 17,
+            'version' => 21,
             'extends' => '_campus',
             'home_sections' => [
                 'introduction' => 'gioi-thieu',
                 'programs' => 'chuong-trinh-dao-tao',
                 'research' => 'thanh-tuu-nghien-cuu',
                 'admissions' => 'thong-bao-tuyen-sinh',
+                'recruitment' => 'tuyen-dung-nhan-su',
                 'projects' => 'de-an-du-an',
             ],
             'audience_links' => ['student' => [], 'faculty' => []],
             'brand' => [
                 'name' => 'Ban Đề án · Trường Đại học Công nghệ Nam Bình Dương',
-                'short_name' => 'NBD',
+                'short_name' => 'SBUT',
                 'tagline' => 'Kết nối tầm nhìn – Kiến tạo tương lai',
                 'portal_url' => env('CMS_PARENT_PORTAL_URL'),
             ],

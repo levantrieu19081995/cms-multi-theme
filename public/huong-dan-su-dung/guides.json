@@ -1,0 +1,298 @@
+[
+  {
+    "slug": "tra-cuu",
+    "title": "Tra cứu thông tin trên website",
+    "sections": [
+      [
+        "Mở chuyên mục",
+        "Từ trang chủ, chọn nhóm nội dung trên thanh điều hướng. Trên màn hình nhỏ, nhấn Danh mục trước khi chọn mục con."
+      ],
+      [
+        "Đọc bài viết",
+        "Chọn Tin tức, một chuyên mục hoặc tiêu đề bài. Kiểm tra tiêu đề, ngày đăng, tác giả và nội dung; sử dụng phân trang để xem thêm bài."
+      ],
+      [
+        "Tìm kiếm",
+        "Nhấn biểu tượng kính lúp, nhập từ khóa và gửi tìm kiếm. Tại danh sách bài viết có thể chọn chuyên mục để thu hẹp kết quả."
+      ],
+      [
+        "Tài liệu và văn bản",
+        "Mở Tài liệu kỹ thuật hoặc Văn bản ban hành; chọn nhóm và nội dung cần đọc. Chỉ tải tập tin từ liên kết đính kèm thực sự có trên trang."
+      ],
+      [
+        "Ảnh và video",
+        "Mở Thư viện video, ảnh. Chọn album hoặc video để xem; việc phát video bên ngoài có thể phụ thuộc kết nối Internet."
+      ]
+    ]
+  },
+  {
+    "slug": "dang-nhap",
+    "title": "Đăng nhập và sử dụng trang quản trị",
+    "sections": [
+      [
+        "Tài khoản",
+        "Sử dụng tài khoản do đơn vị quản trị cấp. Các chức năng hiển thị tùy thuộc vai trò và phạm vi chuyên mục được phân công."
+      ],
+      [
+        "Đăng nhập",
+        "Nhấn Đăng nhập ở đầu trang hoặc truy cập /cms/login. Nhập tên đăng nhập hoặc email và mật khẩu, sau đó nhấn Đăng nhập."
+      ],
+      [
+        "Mở chức năng",
+        "Trong CMS, chọn chức năng ở menu bên trái. Dùng ô tìm kiếm chức năng để tìm nhanh. Thu gọn hoặc mở rộng menu khi cần."
+      ],
+      [
+        "Không đăng nhập được",
+        "Kiểm tra tên đăng nhập, trạng thái Caps Lock và bộ gõ. Nếu quên mật khẩu, dùng chức năng Quên mật khẩu hoặc liên hệ quản trị; không chia sẻ mật khẩu cho người khác."
+      ],
+      [
+        "Kết thúc phiên",
+        "Sau khi làm việc, mở menu tài khoản và chọn Đăng xuất, đặc biệt khi sử dụng máy tính dùng chung."
+      ]
+    ]
+  },
+  {
+    "slug": "soan-bai",
+    "title": "Soạn bài và gửi phê duyệt",
+    "sections": [
+      [
+        "Tạo bài viết",
+        "Vào Quản lý bài viết → Tạo tin tức. Nhập Tiêu đề, Trích dẫn, Nội dung và Tác giả nội dung. Những trường có dấu * cần điền đầy đủ."
+      ],
+      [
+        "Chọn chuyên mục",
+        "Tìm và chọn chuyên mục phù hợp. Không gán bài vào nhóm không liên quan chỉ để tăng hiển thị. Phạm vi chuyên mục có thể bị giới hạn theo tài khoản."
+      ],
+      [
+        "Ảnh và tập tin",
+        "Nhấn Chọn ảnh để đặt ảnh đại diện; nhấn Chọn tập tin để đính kèm tài liệu. Kiểm tra đúng ảnh, tên tệp và quyền sử dụng trước khi gửi duyệt."
+      ],
+      [
+        "Lưu nháp",
+        "Nhấn Lưu nháp khi bài chưa hoàn chỉnh. Mở lại bài trong danh sách để tiếp tục sửa và kiểm tra trình bày."
+      ],
+      [
+        "Gửi duyệt",
+        "Kiểm tra chính tả, số liệu, liên kết và tệp đính kèm, sau đó nhấn Gửi phê duyệt. Bài chuyển sang Chờ phê duyệt; việc gửi duyệt chưa đồng nghĩa đã đăng ra website."
+      ],
+      [
+        "Theo dõi phản hồi",
+        "Dùng bộ lọc Trạng thái và mở Lịch sử xử lý. Nếu có yêu cầu chỉnh sửa, cập nhật nội dung theo phản hồi rồi gửi lại theo nút được hệ thống cho phép."
+      ]
+    ]
+  },
+  {
+    "slug": "phe-duyet",
+    "title": "Phê duyệt và đăng bài",
+    "sections": [
+      [
+        "Điều kiện",
+        "Tài khoản cần quyền duyệt hoặc đăng phù hợp. Không sửa quyền tài khoản để bỏ qua quy trình."
+      ],
+      [
+        "Kiểm tra bài",
+        "Vào Quản lý bài viết, lọc Chờ phê duyệt, mở Xem / xử lý. Đọc nội dung và kiểm tra chuyên mục, tác giả, ảnh, tài liệu, thông tin cá nhân và căn cứ số liệu."
+      ],
+      [
+        "Phê duyệt",
+        "Khi nội dung đạt yêu cầu, nhấn Phê duyệt. Kiểm tra trạng thái Đã duyệt. Nếu chưa đạt, dùng Yêu cầu chỉnh sửa khi màn hình cho phép và nhập phản hồi cụ thể."
+      ],
+      [
+        "Đăng bài",
+        "Mở bài Đã duyệt, chọn Hiển thị khi bấm Đăng hoặc Lên lịch hiển thị. Nhập thời điểm theo yêu cầu nếu lên lịch, sau đó nhấn Đăng."
+      ],
+      [
+        "Kiểm tra công khai",
+        "Mở URL bài viết ngoài website để kiểm tra nội dung và tệp. Bài hẹn giờ chỉ hiển thị khi đến thời điểm đã đặt."
+      ],
+      [
+        "Cập nhật bài đã đăng",
+        "Trên local, bài đã xuất bản có nút Lưu chỉnh sửa và Ngừng hiển thị. Kiểm tra trạng thái và quyền tài khoản trước khi cập nhật; nếu cần Ngừng hiển thị, cân nhắc ảnh hưởng trước khi thực hiện."
+      ]
+    ]
+  },
+  {
+    "slug": "tep-da-phuong-tien",
+    "title": "Quản lý hình ảnh video và tập tin",
+    "sections": [
+      [
+        "Thư viện ảnh",
+        "Vào Quản lý thư viện hình ảnh → Thêm mới. Nhập tiêu đề, chọn ảnh và kiểm tra danh sách hình ảnh. Chọn thư viện cha và thứ tự nếu cần."
+      ],
+      [
+        "Video",
+        "Vào Quản lý video → Thêm mới. Nhập tiêu đề, chọn Đường dẫn Youtube hoặc Tải lên video. Kiểm tra đường dẫn và quyền sử dụng nội dung."
+      ],
+      [
+        "Lưu và xuất bản",
+        "Lưu nháp để kiểm tra trước. Chọn xuất bản theo quyền và quy trình được hệ thống cung cấp; chỉ bật hiển thị ở trang chủ cho nội dung phù hợp."
+      ],
+      [
+        "Tập tin đính kèm",
+        "Tại trình soạn bài, nhấn Chọn tập tin, chọn tài liệu đúng và kiểm tra danh sách tệp đã gắn. Tên tệp nên dễ hiểu và thể hiện phiên bản."
+      ],
+      [
+        "Quản lý tập tin",
+        "Vào Quản lý tập tin để xem thư mục và tài liệu. Xác định đúng thư mục trước khi tải lên. Tránh tải dữ liệu riêng tư vào khu vực công khai."
+      ],
+      [
+        "Xóa và thay thế",
+        "Kiểm tra nơi đang sử dụng tệp trước khi xóa hoặc thay thế. Xóa tệp có thể làm hỏng ảnh và liên kết của bài đã đăng. Mở lại bài công khai để kiểm tra sau khi thay đổi."
+      ]
+    ]
+  },
+  {
+    "slug": "quan-ly-chuyen-muc",
+    "title": "Quản lý chuyên mục",
+    "sections": [
+      [
+        "Tìm chuyên mục",
+        "Vào Quản lý chuyên mục (/cms/chuyen-muc). Nhập tên vào ô Tìm kiếm rồi nhấn Tìm. Đối chiếu tên, chuyên mục cha và loại chuyên mục trong danh sách."
+      ],
+      [
+        "Tạo chuyên mục",
+        "Nhấn Thêm mới. Nhập Tên chuyên mục; chọn Chuyên mục cha nếu cần tạo mục con, hoặc để trống đối với mục cấp cao nhất. Nhập Mô tả để giải thích nội dung của nhóm."
+      ],
+      [
+        "Chọn loại và lưu",
+        "Chọn Loại chuyên mục phù hợp: Tin công bố cho nội dung công khai, Tin nội bộ cho nội dung nội bộ. Nhấn Lưu, quay lại danh sách và tìm tên vừa tạo để kiểm tra."
+      ],
+      [
+        "Chỉnh sửa",
+        "Nhấn Sửa tại dòng cần cập nhật. Kiểm tra tên và chuyên mục cha trước khi thay đổi; nhấn Lưu khi hoàn tất. Đổi chuyên mục cha có thể thay đổi cách tổ chức nhóm nội dung."
+      ],
+      [
+        "Gắn bài viết và hiển thị",
+        "Trong Quản lý bài viết, mở bài và chọn chuyên mục tương ứng rồi lưu theo quy trình. Muốn đưa chuyên mục thành một hàng bài trên trang chủ, vào Cài đặt trang chủ → Chuyên mục nổi bật. Tạo chuyên mục chưa tự tạo bài viết hoặc mục menu."
+      ],
+      [
+        "Xóa chuyên mục",
+        "Chỉ dùng Xóa ở đúng dòng sau khi kiểm tra bài viết và các liên kết đang sử dụng. Đọc thông báo xác nhận của hệ thống trước khi quyết định xóa."
+      ]
+    ]
+  },
+  {
+    "slug": "quan-ly-trang",
+    "title": "Quản lý trang",
+    "sections": [
+      [
+        "Tìm trang cần quản lý",
+        "Vào Quản lý trang (/cms/trang). Nhập từ khóa, chọn Trạng thái khi cần và nhấn Tìm. Danh sách cho biết ngày xuất bản, trạng thái và thông tin phê duyệt."
+      ],
+      [
+        "Tạo trang",
+        "Nhấn Thêm mới. Nhập Tiêu đề và kiểm tra Đường dẫn tĩnh. Dùng trang để trình bày nội dung tương đối ổn định như tổng quan, giới thiệu hoặc danh bạ."
+      ],
+      [
+        "Soạn nội dung và đính kèm",
+        "Nhập Nội dung trang trong trình soạn thảo; dùng các nút định dạng để đặt tiêu đề, danh sách và liên kết. Nếu có tài liệu, nhấn Chọn tập tin và kiểm tra danh sách tệp đã gắn."
+      ],
+      [
+        "Lưu nháp và xuất bản",
+        "Nhấn Lưu nháp nếu nội dung chưa hoàn chỉnh. Kiểm tra Thông tin xuất bản và Loại xuất bản; khi nội dung sẵn sàng, sử dụng Xuất bản theo quyền tài khoản. Kiểm tra trạng thái sau khi lưu."
+      ],
+      [
+        "Sửa và kiểm tra trang",
+        "Tại danh sách, nhấn tiêu đề hoặc Sửa để mở trang cần cập nhật. Lưu thay đổi rồi mở đường dẫn trang công khai để kiểm tra bố cục và tài liệu. Việc tạo trang không tự thêm đường dẫn vào menu."
+      ],
+      [
+        "Xóa trang",
+        "Kiểm tra menu và các bài đang dẫn đến trang trước khi dùng Xóa. Xác định đúng tiêu đề và đọc thông báo xác nhận để tránh làm mất nội dung cần dùng."
+      ]
+    ]
+  },
+  {
+    "slug": "quan-ly-su-kien",
+    "title": "Quản lý sự kiện",
+    "sections": [
+      [
+        "Tra cứu sự kiện",
+        "Vào Quản lý sự kiện (/cms/su-kien). Nhập Tìm tiêu đề, chọn Trạng thái hoặc Chuyên mục rồi nhấn Lọc. Nhấn tiêu đề hoặc Xem / xử lý để mở sự kiện đã có."
+      ],
+      [
+        "Tạo và soạn sự kiện",
+        "Nhấn Tạo sự kiện. Nhập Tiêu đề, Địa điểm và Nội dung. Đường dẫn có thể để hệ thống tạo từ tiêu đề; nếu nhập riêng, dùng chữ không dấu, số và dấu gạch ngang. Bổ sung Người / đơn vị liên quan khi cần."
+      ],
+      [
+        "Phân loại và hình ảnh",
+        "Tìm và chọn Chuyên mục phù hợp. Dùng Chọn ảnh để gắn Ảnh đại diện; dùng Chọn tập tin nếu có tài liệu. Đặt tùy chọn Hiển thị ở trang chủ và Cho phép bình luận theo nhu cầu."
+      ],
+      [
+        "Thiết lập thời gian",
+        "Nhập Thời gian bắt đầu sự kiện và Thời gian kết thúc sự kiện. Kiểm tra đúng ngày, giờ và bảo đảm kết thúc không trước bắt đầu. Đây là thời gian diễn ra sự kiện, cần ghi nhất quán với nội dung thông báo."
+      ],
+      [
+        "Lưu và gửi duyệt",
+        "Nhấn Lưu nháp để tiếp tục hoàn thiện sau. Khi đã kiểm tra đủ các trường bắt buộc, nhấn Gửi phê duyệt. Theo dõi trạng thái trong danh sách; gửi duyệt chưa đồng nghĩa sự kiện đã xuất bản."
+      ],
+      [
+        "Cập nhật sự kiện",
+        "Mở Xem / xử lý tại đúng dòng, kiểm tra trạng thái và dùng các nút xử lý được cấp quyền. Sau khi xuất bản, kiểm tra trang sự kiện công khai, thời gian, địa điểm và ảnh hiển thị."
+      ]
+    ]
+  },
+  {
+    "slug": "quan-ly-banner",
+    "title": "Quản lý banner",
+    "sections": [
+      [
+        "Tìm banner",
+        "Vào Quản lý banner (/cms/banner). Dùng ô Tìm kiếm và bộ lọc Trạng thái rồi nhấn Tìm. Kiểm tra đúng tiêu đề trước khi mở Sửa."
+      ],
+      [
+        "Tạo và đặt thông tin",
+        "Nhấn Thêm mới. Nhập Tiêu đề và kiểm tra Đường dẫn tĩnh. Chọn Link đến bài viết nếu muốn thiết lập banner dẫn tới bài viết, rồi điền các trường hệ thống hiển thị phù hợp."
+      ],
+      [
+        "Nội dung chữ trên banner",
+        "Bật Hiện chữ trên banner để sử dụng tiêu đề, Thông tin mô tả và Nhãn nút. Nếu tắt, banner chỉ hiện hình và có thể để trống các nội dung chữ theo hướng dẫn trên biểu mẫu."
+      ],
+      [
+        "Chọn hình banner",
+        "Trong khối Banner, nhấn Chọn ảnh. Màn hình gợi ý kích thước 1920 × 400 px, tỷ lệ 24:5. Chọn ảnh rõ nét, kiểm tra vùng chữ và phần ảnh có thể bị cắt khi hiển thị trên điện thoại."
+      ],
+      [
+        "Lưu và hiển thị",
+        "Kiểm tra Hiển thị trang chủ và Loại xuất bản trong Thông tin xuất bản. Nhấn Lưu nháp để kiểm tra trước hoặc Lưu chính thức khi nội dung sẵn sàng theo quyền tài khoản. Đối chiếu trạng thái ở danh sách sau khi lưu."
+      ],
+      [
+        "Kiểm tra và cập nhật",
+        "Mở trang chủ để kiểm tra ảnh, chữ và liên kết của banner. Khi cần thay đổi, trở lại danh sách và nhấn Sửa. Trước khi dùng Xóa, kiểm tra banner có đang hiển thị hay được sử dụng ở nơi khác không."
+      ]
+    ]
+  },
+  {
+    "slug": "trang-chu",
+    "title": "Quản trị trang chủ",
+    "sections": [
+      [
+        "Mở cài đặt trang chủ",
+        "Vào Cài đặt → Cài đặt trang chủ (/cms/setting/trang-chu). Màn hình liệt kê các cụm đang bật cho giao diện hiện tại. Các liên kết trong mỗi cụm dẫn tới nơi quản lý nội dung tương ứng."
+      ],
+      [
+        "Banner và tin nổi bật",
+        "Cụm Banner đầu trang có liên kết Quản lý banner. Cụm Tin tức nổi bật dẫn đến Quản lý tin tức: chọn bài phù hợp và bật Hiển thị ở trang chủ. Nội dung vẫn cần trạng thái xuất bản hợp lệ."
+      ],
+      [
+        "Thông báo, văn bản và lịch làm việc",
+        "Chọn Chuyên mục thông báo để lấy các bài thông báo. Tại Văn bản hiển thị, chọn mới nhất, loại hoặc nhóm văn bản. Với Lịch làm việc, chọn riêng chuyên mục của lãnh đạo Sở và Ban giám đốc; nhập tiêu đề tương ứng cho từng nhóm."
+      ],
+      [
+        "Liên kết truy xuất nguồn gốc",
+        "Trong Truy xuất nguồn gốc, nhập tiêu đề, mô tả ngắn, liên kết và ảnh cho từng cổng. Dùng đường dẫn chính xác do đơn vị cung cấp; kiểm tra liên kết mở đúng nơi. Các ô này cấu hình liên kết tới cổng, không tạo dữ liệu truy xuất."
+      ],
+      [
+        "Sắp xếp chuyên mục nổi bật",
+        "Tại Chuyên mục nổi bật, chọn chuyên mục để thêm một hàng bài. Dùng Lên / Xuống để điều chỉnh thứ tự, dùng Xóa để bỏ khỏi danh sách hiển thị. Thao tác này bỏ lựa chọn trên trang chủ; không phải xóa chuyên mục trong Quản lý chuyên mục."
+      ],
+      [
+        "Các cụm nội dung khác",
+        "Sự kiện, Gương tiêu biểu, Thư viện hình ảnh, Video và Đơn vị phối hợp có liên kết đến màn hình quản lý riêng. Chuẩn bị nội dung và tùy chọn hiển thị tại đúng chức năng. Cụm Dịch vụ hiện dùng cấu hình đã thống nhất."
+      ],
+      [
+        "Lưu và kiểm tra",
+        "Nhấn Lưu ở cuối Cài đặt trang chủ. Mở lại trang chủ để kiểm tra thông báo, lịch, thứ tự chuyên mục và các liên kết. Nếu một hàng chưa có bài, kiểm tra chuyên mục đã chọn và trạng thái xuất bản của bài thuộc nhóm đó."
+      ]
+    ]
+  }
+]

@@ -5,7 +5,7 @@
     <div class="wrap" data-stagger-group=":scope > .bd2-list-head > *, :scope > .bd2-list-intro, :scope > .bd2-list-toolbar, .bd2-list-items > li">
         <div class="bd2-list-head">
             <div>
-                <div class="bd2-list-eyebrow">{{ __('frontend.ui.dao_tao_tai_nbdut') }}</div>
+                <div class="bd2-list-eyebrow">{{ __('frontend.ui.bd2_dao_tao_tai_sbut') }}</div>
                 <h2 class="bd2-list-title">{{ __('frontend.ui.chuong_trinh_dao_tao_tieu_bieu') }}</h2>
             </div>
             @if($sectionData['url'])

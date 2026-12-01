@@ -411,18 +411,35 @@
 .proposal-public.sbut-public .bd2-aud-link-icon{font-size:max(1.35rem,var(--bd2-fs-min))}
 .proposal-public.sbut-public .bd2-aud-go{font-size:max(1.05rem,var(--bd2-fs-min))}
 .proposal-public.sbut-public .bd2-aud-help{font-size:max(.78rem,var(--bd2-fs-min))}
+.proposal-public.sbut-public .bd2-notices-media{font-size:max(2.4rem,var(--bd2-fs-min))}
+.proposal-public.sbut-public .bd2-notices-badge{font-size:max(.72rem,var(--bd2-fs-min))}
+.proposal-public.sbut-public .bd2-notices-lead h3{font-size:max(clamp(1.5rem, 2.6vw, 2.4rem),var(--bd2-fs-min))}
+.proposal-public.sbut-public .bd2-notices-card h3{font-size:max(clamp(1.05rem, 1.4vw, 1.25rem),var(--bd2-fs-min))}
+.proposal-public.sbut-public .bd2-notices-text{font-size:max(.95rem,var(--bd2-fs-min))}
+.proposal-public.sbut-public .bd2-notices-foot time{font-size:max(.82rem,var(--bd2-fs-min))}
+.proposal-public.sbut-public .bd2-notices-more{font-size:max(.88rem,var(--bd2-fs-min))}
+.proposal-public.sbut-public .bd2-notices-tag{font-size:max(.72rem,var(--bd2-fs-min))}
+.proposal-public.sbut-public .bd2-notices-aside-title{font-size:max(1.35rem,var(--bd2-fs-min))}
+.proposal-public.sbut-public .bd2-notices-thumb{font-size:max(1.2rem,var(--bd2-fs-min))}
+.proposal-public.sbut-public .bd2-notices-row-title{font-size:max(.9rem,var(--bd2-fs-min))}
+.proposal-public.sbut-public .bd2-notices-row-body time{font-size:max(.75rem,var(--bd2-fs-min))}
+.proposal-public.sbut-public .bd2-recruit-num{font-size:max(1.05rem,var(--bd2-fs-min))}
+.proposal-public.sbut-public .bd2-recruit-value h3{font-size:max(1.05rem,var(--bd2-fs-min))}
+.proposal-public.sbut-public .bd2-recruit-value p{font-size:max(.9rem,var(--bd2-fs-min))}
+.proposal-public.sbut-public .bd2-recruit-meta time{font-size:max(.8rem,var(--bd2-fs-min))}
+.proposal-public.sbut-public .bd2-recruit-job h3{font-size:max(clamp(1rem, 1.3vw, 1.1rem),var(--bd2-fs-min))}
+.proposal-public.sbut-public .bd2-recruit-arrow{font-size:max(1.1rem,var(--bd2-fs-min))}
 .proposal-public.sbut-public .bd2-brand-text b{font-size:max(clamp(.78rem, 1.1vw, .95rem),var(--bd2-fs-min))}
 .proposal-public.sbut-public .bd2-brand-text small{font-size:max(clamp(.64rem, .85vw, .74rem),var(--bd2-fs-min))}
 .proposal-public.sbut-public .bd2-header .icon-btn{font-size:max(1.35rem,var(--bd2-fs-min))}
 .proposal-public.sbut-public .bd2-login{font-size:max(.86rem,var(--bd2-fs-min))}
 .proposal-public.sbut-public .bd2-hero h1,.proposal-public.sbut-public .bd2-hero .sbut-hero-heading{font-size:max(clamp(2rem, 3.8vw, 3.6rem),var(--bd2-fs-min))}
+.proposal-public.sbut-public .bd2-hero h1.is-one-line,.proposal-public.sbut-public .bd2-hero .sbut-hero-heading.is-one-line{font-size:max(clamp(1.8rem, 3.1vw, 3rem),var(--bd2-fs-min))}
 .proposal-public.sbut-public .bd2-hero p{font-size:max(clamp(.9rem, 1.1vw, 1.02rem),var(--bd2-fs-min))}
 .proposal-public.sbut-public .bd2-hero .hero-video{font-size:max(.9rem,var(--bd2-fs-min))}
 .proposal-public.sbut-public .bd2-hero-chips small{font-size:max(.68rem,var(--bd2-fs-min))}
 .proposal-public.sbut-public .bd2-hero-chips b{font-size:max(.86rem,var(--bd2-fs-min))}
 .proposal-public.sbut-public .bd2-hero .slide-index{font-size:max(1rem,var(--bd2-fs-min))}
-.proposal-public.sbut-public .bd2-stat strong{font-size:max(clamp(1.9rem, 3.4vw, 2.9rem),var(--bd2-fs-min))}
-.proposal-public.sbut-public .bd2-stat > span{font-size:max(clamp(.72rem, .9vw, .84rem),var(--bd2-fs-min))}
 .proposal-public.sbut-public .sbut-shortcut-trigger i{font-size:max(1.1rem,var(--bd2-fs-min))}
 .proposal-public.sbut-public .sbut-shortcut-trigger strong{font-size:max(.74rem,var(--bd2-fs-min))}
 .proposal-public.sbut-public .admission-ticker .ticker-label i{font-size:max(1.3rem,var(--bd2-fs-min))}

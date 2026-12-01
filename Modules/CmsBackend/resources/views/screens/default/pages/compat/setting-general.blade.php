@@ -10,6 +10,13 @@
 
 @section('title', __('admin.menu.cai_dat'))
 
+@section('page-style')
+    <style>
+        .cms-setting-savebar { padding-bottom: .75rem; }
+        .cms-setting-savebar > .card { box-shadow: 0 -.25rem 1.25rem rgba(var(--bs-black-rgb, 0, 0, 0), .12); }
+    </style>
+@endsection
+
 @section('page-script')
     <script src="/vendor/laravel-filemanager/js/stand-alone-button.js" type="module"></script>
     <script type="module">
@@ -87,6 +94,14 @@
                             </div>
                         </div>
                         <div class="row mb-4">
+                            <label class="col-sm-3 col-form-label fw-bold" for="web_title_en">{{ __('admin.ui.ten_tieng_anh') }}</label>
+                            <div class="col-sm-9">
+                                <input type="text" name="web_title_en" class="form-control" id="web_title_en" maxlength="255" placeholder="{{ __('admin.ui.ten_tieng_anh') }}" autocomplete="off" value="{{ $cmsValue('web_title_en') }}">
+                                <p class="small text-muted mb-0 mt-1">{{ __('admin.ui.ten_tieng_anh_note') }}</p>
+                                <x-input-error :messages="$errors->get('web_title_en')" class="mt-2" />
+                            </div>
+                        </div>
+                        <div class="row mb-4">
                             <label class="col-sm-3 col-form-label fw-bold" for="web_description">{{ __('admin.ui.dong_mo_ta') }}</label>
                             <div class="col-sm-9">
                                 <input type="text" name="web_description" class="form-control" id="web_description" placeholder="{{ __('admin.ui.dong_mo_ta') }}" autocomplete="off" value="{{ old('web_description') ?? $option->web_description }}">
@@ -146,9 +161,10 @@
                             </div>
                         @endforeach
                         <div class="row mb-4">
-                            <label class="col-sm-3 col-form-label fw-bold" for="web_location">Map link (Google)</label>
+                            <label class="col-sm-3 col-form-label fw-bold" for="web_location">{{ __('admin.ui.link_ban_do') }}</label>
                             <div class="col-sm-9">
-                                <input type="text" name="web_location" class="form-control" id="web_location" placeholder="Map link" autocomplete="off" value="{{ $cmsValue('web_location') }}">
+                                <input type="text" name="web_location" class="form-control" id="web_location" placeholder="https://www.google.com/maps/embed?pb=..." autocomplete="off" value="{{ $cmsValue('web_location') }}" aria-describedby="web_location_note">
+                                <div class="form-text" id="web_location_note">{{ __('admin.ui.link_ban_do_note') }}</div>
                                 <x-input-error :messages="$errors->get('web_location')" class="mt-2" />
                             </div>
                         </div>
@@ -183,13 +199,17 @@
                                 </div>
                             </div>
                         @endforeach
+                    </div>
+                </div>
+            </div>
 
-                        <div class="row mb-4">
-                            <div class="col-sm-3"></div>
-                            <div class="col-sm-9 text-end">
-                                <button type="submit" class="btn btn-primary waves-effect waves-light">{{ __('admin.ui.luu') }}</button>
-                            </div>
-                        </div>
+            {{-- Save bar: last child of the form, so it stays at the bottom of the screen while any field is in view. --}}
+            <div class="cms-setting-savebar sticky-bottom mb-6">
+                <div class="card">
+                    <div class="card-body d-flex justify-content-end py-3">
+                        <button type="submit" class="btn btn-primary waves-effect waves-light">
+                            <i class="ri-save-line me-1" aria-hidden="true"></i>{{ __('admin.ui.luu') }}
+                        </button>
                     </div>
                 </div>
             </div>

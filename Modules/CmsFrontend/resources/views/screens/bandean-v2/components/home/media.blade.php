@@ -6,7 +6,7 @@
     <div class="wrap" data-stagger-group=":scope > .bd2-list-head > *, :scope > .bd2-list-intro">
         <div class="bd2-list-head">
             <div>
-                <div class="bd2-list-eyebrow">{{ __('frontend.ui.thu_vien_video_nbdut') }}</div>
+                <div class="bd2-list-eyebrow">{{ __('frontend.ui.bd2_thu_vien_video_sbut') }}</div>
                 <h2 class="bd2-list-title" id="videoHeading">{{ __('frontend.ui.video_gioi_thieu_truong') }}</h2>
             </div>
             <a class="bd2-list-all" href="{{ route('cms.video.danh-sach') }}"><span>{{ __('frontend.ui.xem_tat_ca') }}</span></a>

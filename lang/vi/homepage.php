@@ -7,6 +7,7 @@ return [
         'notice-ticker' => ['name' => 'Dải thông báo mới', 'description' => 'Dòng thông báo mới nhất dưới banner, lấy từ chuyên mục thông báo của trang chủ.'],
         'article-list' => ['name' => 'Tin tức nổi bật', 'description' => 'Bài viết được bật "Hiển thị trang chủ" trong danh sách tin.'],
         'information' => ['name' => 'Thông báo', 'description' => 'Bài mới của chuyên mục thông báo.'],
+        'important-notices' => ['name' => 'Thông báo quan trọng', 'description' => 'Một thông báo lớn, hai thông báo vừa (ưu tiên bài bật "Hiển thị trang chủ") và cột thông báo mới của một chuyên mục.'],
         'documents' => ['name' => 'Văn bản, tài liệu', 'description' => 'Văn bản, tài liệu như một cụm lớn riêng, lọc theo loại hoặc nhóm văn bản.'],
         'schedules-trace' => ['name' => 'Lịch làm việc', 'description' => 'Hai chuyên mục lịch làm việc (lãnh đạo Sở, Ban giám đốc).'],
         'trace' => ['name' => 'Truy xuất nguồn gốc', 'description' => 'Hai cổng truy xuất nguồn gốc: tiêu đề, chú thích, đường dẫn và ảnh.'],
@@ -22,6 +23,7 @@ return [
         'support' => ['name' => 'Hỗ trợ và tư vấn', 'description' => 'Gửi câu hỏi (Hỏi đáp) và liên hệ tư vấn (khi chức năng Liên hệ bật).'],
         'statistics' => ['name' => 'Con số nổi bật', 'description' => 'Bốn con số nổi bật nhập ở Cài đặt trang chủ.'],
         'shortcuts' => ['name' => 'Lối tắt đầu trang', 'description' => 'Lối tắt lấy từ menu chính của website.'],
+        'recruitment' => ['name' => 'Tuyển dụng nhân sự', 'description' => 'Bài mới nhất của chuyên mục tuyển dụng (tối đa 4 vị trí) kèm ba giá trị khi làm việc tại Nhà trường.'],
         'section' => ['name' => 'Cụm theo chuyên mục', 'description' => 'Bài mới nhất của một chuyên mục (giới thiệu, chương trình, nghiên cứu, tuyển sinh, đề án...).'],
         'audience-links' => ['name' => 'Liên kết theo đối tượng', 'description' => 'Liên kết dành cho từng nhóm người dùng, khai báo trong cấu hình theme.'],
         'quick-links' => ['name' => 'Lối tắt chức năng', 'description' => 'Dải lối tắt tới Văn bản, Thư viện ảnh, Dịch vụ, Hỏi đáp.'],
@@ -39,6 +41,9 @@ return [
         'events_link' => 'Quản lý sự kiện', 'examples_link' => 'Quản lý gương tiêu biểu', 'gallery_link' => 'Quản lý thư viện ảnh', 'video_link' => 'Quản lý video',
         'partners_link' => 'Quản lý đối tác', 'services_link' => 'Quản lý dịch vụ', 'support_link' => 'Quản lý hỏi đáp', 'statistics_link' => 'Nhập các con số nổi bật', 'menu_link' => 'Quản lý menu',
         'section_category' => 'Chuyên mục', 'section_category_help' => 'Để trống để dùng chuyên mục mặc định của theme.',
+        'important_notices_category' => 'Chuyên mục thông báo', 'important_notices_category_help' => 'Chưa chọn thì cụm không hiện trên trang chủ. Ba ô lớn ưu tiên bài bật "Hiển thị trang chủ".',
+        'recruitment_category' => 'Chuyên mục tuyển dụng', 'recruitment_category_help' => 'Để trống thì dùng chuyên mục có đường dẫn "tuyen-dung-nhan-su".',
+        'important_notices_link' => 'Quản lý bài viết (bật "Hiển thị trang chủ" để đưa thông báo lên ô lớn)',
     ],
 
     'settings' => [

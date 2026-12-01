@@ -31,6 +31,7 @@
 .cms-public .cms-utility i {color:var(--cms-brand);margin-right:3px;}
 .cms-public .cms-utility .cms-shell-container>div {display:flex;align-items:center;gap:14px;}
 .cms-public .cms-utility form {margin:0;}
+.cms-public .cms-utility-date,.cms-public .cms-utility-weather {color:#1a4b39;white-space:nowrap;}
 .cms-public .cms-utility button {background:none;border:0;color:inherit;font:inherit;cursor:pointer;}
 .cms-public .cms-masthead-row {min-height:186px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding-bottom:22px;position:relative;}
 .cms-public .cms-brand {display:flex;align-items:center;gap:22px;min-width:0;text-decoration:none;}
@@ -147,6 +148,7 @@
   .cms-public .cms-shell-container,.cms-public .cms-container,.cms-public .cms-page-container {width:calc(100% - 32px);}
   .cms-public .cms-utility>.cms-shell-container {font-size:10px;align-items:center;gap:6px;}
   .cms-public .cms-utility .cms-shell-container>div {gap:8px;}
+  .cms-public .cms-utility-weekday,.cms-public .cms-utility-weather-label {display:none;}
   .cms-public .cms-brand {gap:9px;align-items:center;width:100%;}
   .cms-public .cms-brandmark {zoom:.45;}
   .cms-public .cms-brand-card {padding:4px;border-radius:9px;}

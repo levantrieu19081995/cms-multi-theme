@@ -109,3 +109,5 @@
 @media(min-width:992px){.proposal-public .cms-nav>.cms-shell-container{width:100%;max-width:none;padding-inline:clamp(16px,2vw,40px);box-sizing:border-box}.proposal-public .cms-menu{flex-wrap:wrap;gap:0 4px}.proposal-public .cms-menu-item{flex:1 1 auto}.proposal-public .cms-menu-item>a,.proposal-public .cms-submenu>summary,.proposal-public .cms-menu-unavailable{white-space:nowrap}}
 /* Khối trang chủ lấy từ Nam Bình Dương: cùng hệ số chữ, thanh lối tắt thay menu dưới header, dính đầu trang. */
 .proposal-home{--sbut-home-font-scale:1.2}.proposal-public #doi-tac .partner-logo{height:auto;min-height:96px;padding:12px 6px}.proposal-public .quick-links:has(>.sbut-shortcut-inner){position:sticky;top:0;z-index:40}
+/* Chữ chìm trang trí của lớp campus (campus-base.css ghi 'NBDUT' cho nam-binh-duong): bandean-v2 dùng tên viết tắt SBUT. */
+[data-public-theme="bandean-v2"].sbut-public .stats-section:after,[data-public-theme="bandean-v2"].sbut-public .page-banner:after{content:'SBUT'}

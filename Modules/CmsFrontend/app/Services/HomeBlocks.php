@@ -336,6 +336,51 @@ class HomeBlocks
     }
 
     /**
+     * Cụm "Thông báo quan trọng" (bandean-v2): bài công khai của MỘT chuyên mục, chia hai phần.
+     *  - featured: tối đa 3 bài, ưu tiên bài bật "Hiển thị trang chủ" (mới nhất trước); thiếu thì lấy thêm bài mới nhất của chuyên mục.
+     *  - latest: tối đa 5 bài mới nhất còn lại (không trùng featured).
+     * Cùng quy tắc công khai với sectionsByCategories(): đã đăng, đến giờ đăng, chưa hết hạn, không thuộc chuyên mục nội bộ; trang ngôn ngữ khác
+     * chỉ lấy bài có bản dịch tiêu đề. Chuyên mục không tồn tại hoặc là nội bộ thì trả rỗng.
+     *
+     * @return array{category: ?Taxonomy, url: ?string, featured: \Illuminate\Support\Collection, latest: \Illuminate\Support\Collection}
+     */
+    public function importantNotices(int $taxonomyId): array
+    {
+        $memo = (array) request()->attributes->get('_hlm_important_notices', []);
+        if (isset($memo[$taxonomyId])) {
+            return $memo[$taxonomyId];
+        }
+        $category = $taxonomyId > 0 ? Taxonomy::query()->with('term')->where('taxonomy', 'category')->find($taxonomyId) : null;
+        $result = ['category' => null, 'url' => null, 'featured' => collect(), 'latest' => collect()];
+        if ($category !== null && $category->loai_chuyen_muc !== 'noi_bo') {
+            $now = now();
+            $locale = app(\App\Services\LocaleManager::class)->publicLocale();
+            $base = fn () => Post::query()->with(['media', 'taxonomies.term'])
+                ->where('post_type', PostType::POST->value)->where('status', PostStatus::PUBLISHED->value)
+                ->whereNull('deleted_at')->where('published_at', '<=', $now)
+                ->where(fn ($query) => $query->whereNull('publication_date_expires')->orWhere('publication_date_expires', '>=', $now))
+                ->whereHas('taxonomies', fn ($query) => $query->where('term_taxonomy.term_taxonomy_id', $taxonomyId))
+                ->whereDoesntHave('taxonomies', fn ($query) => $query->where('loai_chuyen_muc', 'noi_bo'))
+                ->when($locale, fn ($query, $locale) => $query->whereHas('translations', fn ($translation) => $translation
+                    ->where('locale', $locale)->whereNotNull('title')->where('title', '!=', '')))
+                ->orderByDesc('published_at')->orderByDesc('id');
+            $pinned = $base()->where('show_home_page', 1)->limit(3)->get();
+            $recent = $base()->limit(8)->get();
+            $featured = $pinned->concat($recent->reject(fn ($post) => $pinned->contains('id', $post->id)))->take(3)->values();
+            $result = [
+                'category' => $category,
+                'url' => filled($category->term?->slug) ? ModuleUrl::route('cms.tin-tuc.index', ['category' => $category->term->slug]) : null,
+                'featured' => $featured,
+                'latest' => $recent->reject(fn ($post) => $featured->contains('id', $post->id))->take(5)->values(),
+            ];
+        }
+        $memo[$taxonomyId] = $result;
+        request()->attributes->set('_hlm_important_notices', $memo);
+
+        return $result;
+    }
+
+    /**
      * Bài thông báo của một chuyên mục (cụm Thông báo): bài bật "Hiển thị trang chủ", công khai, mới nhất trước. Cùng quy tắc với HomeController::index().
      *
      * @return array{info: ?Taxonomy, posts: \Illuminate\Support\Collection}

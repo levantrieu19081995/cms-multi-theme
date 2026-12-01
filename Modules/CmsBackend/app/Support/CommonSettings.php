@@ -35,6 +35,15 @@ final class CommonSettings
     public const MAP = 'web_location';
 
     /**
+     * Site identity shown next to the core title (web_title) on "Cài đặt chung": key => max length.
+     * web_title_en = the English name a theme prints under the title (e.g. the second line of the bandean-v2 header);
+     * empty = the theme's own text. Not per language: it is already the English form.
+     */
+    public const IDENTITY = [
+        'web_title_en' => 255,
+    ];
+
+    /**
      * Chân trang (Cài đặt chung > Chân trang): key => độ dài tối đa. Các theme tự quyết định hiển thị trường nào;
      * trống = footer dùng chữ mặc định của theme. Trường có trong TRANSLATABLE nhập thêm theo từng ngôn ngữ.
      */
@@ -63,7 +72,7 @@ final class CommonSettings
     /** @return string[] */
     public static function keys(): array
     {
-        return [...array_keys(self::CONTACT), ...array_keys(self::SOCIAL), self::MAP, ...array_keys(self::FOOTER)];
+        return [...array_keys(self::IDENTITY), ...array_keys(self::CONTACT), ...array_keys(self::SOCIAL), self::MAP, ...array_keys(self::FOOTER)];
     }
 
     /** @return array<string, string> key => stored value ('' when not set) */
@@ -85,7 +94,7 @@ final class CommonSettings
         foreach (self::SOCIAL as $key => [, $pattern]) {
             $rules[$key] = ['nullable', 'url', 'regex:'.$pattern];
         }
-        foreach (self::FOOTER as $key => $max) {
+        foreach (self::IDENTITY + self::FOOTER as $key => $max) {
             $rules[$key] = ['nullable', 'string', 'max:'.$max];
         }
 

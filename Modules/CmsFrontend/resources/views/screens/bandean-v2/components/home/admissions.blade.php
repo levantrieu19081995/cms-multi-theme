@@ -23,7 +23,7 @@
             @else
                 <a class="bd2-intro-cta" href="{{ route('cms.frontend.hoidap.gui') }}"><span>{{ __('frontend.ui.gui_cau_hoi_tuyen_sinh') }}</span></a>
             @endif
-            <img class="bd2-adm-photo" src="{{ $photo }}" alt="{{ __('frontend.ui.phoi_canh_campus_nbdut') }}" width="1600" height="900" loading="lazy">
+            <img class="bd2-adm-photo" src="{{ $photo }}" alt="{{ __('frontend.ui.bd2_phoi_canh_campus_sbut') }}" width="1600" height="900" loading="lazy">
         </div>
         <div class="bd2-adm-list" data-stagger-group data-stagger-offset=".25">
         @forelse($admissions['items'] as $story)
