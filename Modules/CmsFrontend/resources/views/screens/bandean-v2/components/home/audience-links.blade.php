@@ -19,13 +19,13 @@
     ];
 @endphp
 {{-- Cụm "Liên kết nhanh dành cho sinh viên, giảng viên" của bandean-v2 (thiết kế bannerSBUT): hai thẻ trắng, mỗi thẻ có ô biểu tượng, tên nhóm, nhãn "Tiện ích",
-     lưới liên kết hai cột (viền xanh, nút mũi tên tròn) và nút "Cần hỗ trợ? Gửi câu hỏi". Danh sách liên kết và địa chỉ như bản dùng chung (screens/_campus):
+     lưới liên kết hai cột (ô nền xanh xám nhạt, không viền, nút mũi tên tròn nền nhạt; theo thiết kế góp ý 2026-12-01) và nút "Cần hỗ trợ? Gửi câu hỏi" rộng hết thẻ. Danh sách liên kết và địa chỉ như bản dùng chung (screens/_campus):
      địa chỉ cấu hình ở audience_links của theme; liên kết chưa có địa chỉ hiện "Đang cập nhật". --}}
 <section class="section bd2-aud" id="lien-ket-nhanh" aria-labelledby="quickLinksHeading">
     <div class="wrap">
         <div class="bd2-aud-head" data-stagger-group>
             <div class="bd2-list-eyebrow">{{ __('frontend.ui.ket_noi_dung_dieu_ban_can') }}</div>
-            <h2 class="bd2-list-title" id="quickLinksHeading">{{ __('frontend.ui.lien_ket_nhanh_danh_cho_sinh_vien_giang_vien') }}</h2>
+            <h2 class="bd2-list-title" id="quickLinksHeading">{{ rtrim(__('frontend.ui.lien_ket_nhanh_danh_cho_sinh_vien_giang_vien'), '.') }}</h2>
             <p class="bd2-list-intro">{{ __('frontend.ui.tat_ca_tien_ich_danh_cho_sinh_vien_va_giang_vien') }}</p>
         </div>
         <div class="bd2-aud-groups">
@@ -43,9 +43,9 @@
                         $url = is_string($url) && preg_match('~^(https?://|/)~i', $url) ? $url : null;
                     @endphp
                     @if($url)
-                        <a class="bd2-aud-link" href="{{ $url }}"><i class="{{ $icon }} bd2-aud-link-icon" aria-hidden="true"></i><span><strong>{{ $label }}</strong><small>{{ $description }}</small></span><i class="bd2-chev bd2-aud-go" aria-hidden="true"></i></a>
+                        <a class="bd2-aud-link" href="{{ $url }}"><span><strong>{{ $label }}</strong><small>{{ $description }}</small></span><i class="bd2-chev bd2-aud-go" aria-hidden="true"></i></a>
                     @else
-                        <div class="bd2-aud-link is-pending" aria-disabled="true"><i class="{{ $icon }} bd2-aud-link-icon" aria-hidden="true"></i><span><strong>{{ $label }}</strong><small>{{ __('frontend.ui.dang_cap_nhat') }}</small></span><i class="bd2-chev bd2-aud-go" aria-hidden="true"></i></div>
+                        <div class="bd2-aud-link is-pending" aria-disabled="true"><span><strong>{{ $label }}</strong><small>{{ __('frontend.ui.dang_cap_nhat') }}</small></span><i class="bd2-chev bd2-aud-go" aria-hidden="true"></i></div>
                     @endif
                 @endforeach
                 </div>

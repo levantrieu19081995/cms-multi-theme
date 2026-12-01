@@ -9,7 +9,7 @@
         <div class="bd2-list-head">
             <div>
                 <div class="bd2-list-eyebrow">{{ __('frontend.ui.nhip_song_dai_hoc') }}</div>
-                <h2 class="bd2-list-title">{{ __('frontend.ui.tin_tuc_su_kien_noi_bat') }}</h2>
+                <h2 class="bd2-list-title">{{ rtrim(__('frontend.ui.tin_tuc_su_kien_noi_bat'), '.') }}</h2>
             </div>
             <a class="bd2-list-all" href="{{ $newsUrl }}"><span>{{ __('frontend.ui.xem_tat_ca') }}</span></a>
         </div>

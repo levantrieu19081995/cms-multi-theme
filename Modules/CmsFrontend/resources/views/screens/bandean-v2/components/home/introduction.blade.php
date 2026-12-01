@@ -5,7 +5,6 @@
     <div class="wrap bd2-intro-layout">
         <figure class="bd2-intro-figure" data-stagger-group>
             <img src="{{ asset('assets/img/themes/bandean-v2/intro-campus.webp') }}" alt="{{ __('frontend.ui.bd2_phoi_canh_kien_truc_campus_sbut') }}" width="1100" height="659" loading="lazy">
-            <figcaption>{{ __('frontend.ui.bd2_chu_thich_anh') }}</figcaption>
         </figure>
         <div class="bd2-intro-copy" data-stagger-group data-stagger-offset=".25">
             <div class="bd2-intro-eyebrow">{{ __('frontend.ui.bd2_chao_mung_den_voi_sbut') }}</div>

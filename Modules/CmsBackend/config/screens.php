@@ -72,7 +72,7 @@ return [
         'bandean-v2' => [
             'label' => 'Ban Đề án v2',
             'surfaces' => ['public'],
-            'version' => 21,
+            'version' => 25,
             'extends' => '_campus',
             'home_sections' => [
                 'introduction' => 'gioi-thieu',
@@ -82,6 +82,8 @@ return [
                 'recruitment' => 'tuyen-dung-nhan-su',
                 'projects' => 'de-an-du-an',
             ],
+            // Trang /gioi-thieu dạng tab (GioiThieuController): đường dẫn các trang (Quản lý trang) theo thứ tự tab. Góp ý KH số 8.
+            'about_tabs' => ['dieu-hanh-de-an', 'tong-quan-de-an', 'dinh-huong-chien-luoc', 'co-cau-cac-chuong-trinh-dao-tao', 'phuong-an-tuyen-sinh'],
             'audience_links' => ['student' => [], 'faculty' => []],
             'brand' => [
                 'name' => 'Ban Đề án · Trường Đại học Công nghệ Nam Bình Dương',

@@ -52,7 +52,7 @@ final class HomepageDataNeeds
         'statistics' => ['statistics'],
         'section' => ['links', 'sections'],
         'recruitment' => ['sections'],
-        'shortcuts' => [],
+        'shortcuts' => ['sections'], // bandean-v2: dải Góc tuyển sinh dưới menu đọc tin của cụm Thông báo tuyển sinh
         'audience-links' => [],
         'quick-links' => [],
         'cta' => [],

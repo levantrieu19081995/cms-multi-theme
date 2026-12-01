@@ -231,6 +231,13 @@
               <i class="fas fa-clock" style="color:#0d5ef4;"></i>
               {{ \Carbon\Carbon::parse($post->published_at ?? $post->created_at)->format('d/m/Y H:i') }}
             </span>
+
+            {{-- Lượt xem chi tiết bài viết (posts.views, TinTucController::show cộng 1 mỗi phiên). Khác lượt truy cập toàn trang và thống kê mạng xã hội. --}}
+            <span class="separator">|</span>
+            <span class="meta-item">
+              <i class="fas fa-eye" style="color:#0d5ef4;"></i>
+              {{ __('frontend.ui.bd2_luot_xem') }}: <span>{{ number_format((int) $post->views, 0, ',', '.') }}</span>
+            </span>
           </div>
 
           @if($post->excerpt)

@@ -13,7 +13,7 @@
         <div class="bd2-adm-copy" data-stagger-group>
             <div class="bd2-list-eyebrow">{{ __('frontend.ui.cung_ban_chon_tuong_lai') }}</div>
             <div class="bd2-adm-titlerow">
-                <h2 class="bd2-list-title">{{ __('frontend.ui.thong_bao_tuyen_sinh_2') }}</h2>
+                <h2 class="bd2-list-title">{{ rtrim(__('frontend.ui.thong_bao_tuyen_sinh_2'), '.') }}</h2>
                 @if($mascot)<img class="bd2-adm-mascot" src="{{ $mascot }}" alt="" width="160" height="160" loading="lazy">@endif
             </div>
             <p class="bd2-adm-lead">{{ __('frontend.ui.bd2_tuyen_sinh_dan') }}</p>

@@ -13,11 +13,22 @@ if (base) {
   initScrollSpy(root.querySelectorAll(`[${campusHooks.section}]`), { sectionAttr: campusHooks.section, offset: () => base.headerOffset() + 100 });
   initHeroSlider(root, campusHooks.hero);
 }
+// Trang chủ: bỏ mục menu "trên trang" (đầu trang + cột phải) mà cụm của nó không hiện (vd. Con số nổi bật khi chưa nhập số liệu).
+if (document.querySelector('.proposal-home > .bd2-hero')) {
+  document.querySelectorAll('.bd2-header-nav [data-sbut-section], [data-sbut-rail] [data-sbut-rail-target]').forEach(link => {
+    const id = link.getAttribute('data-sbut-section') || link.getAttribute('data-sbut-rail-target');
+    if (id && id !== 'top' && !document.getElementById(id)) link.remove();
+  });
+  document.querySelectorAll('.bd2-header-more').forEach(more => { if (!more.querySelector('a')) more.remove(); });
+}
 initSectionRail(document.querySelector(`${campusHooks.root} ${campusHooks.rail}`), {
   itemAttr: campusHooks.railItem,
-  gate: document.querySelector(`${campusHooks.root} ${campusHooks.railGate}`)
+  // Bật ngay khi qua khỏi banner (màn hình Giới thiệu) và hiện đủ mọi mục; danh sách mục = Support\SectionMenu (giống menu đầu trang).
+  gate: document.querySelector(`${campusHooks.root} .proposal-home > .bd2-hero`) || document.querySelector(`${campusHooks.root} ${campusHooks.railGate}`),
+  all: true
 });
-initReveal();
+// Trang chủ cuộn theo từng cụm (mỗi cụm căn giữa một màn hình, tiêu đề không trượt lên cao hơn): tiêu đề phải rõ hẳn khi còn ở 60% phía trên.
+initReveal({ headingRange: .35 });
 
 const proposalRoot = document.querySelector('.proposal-public');
 if (proposalRoot) {
@@ -350,4 +361,146 @@ document.querySelectorAll('[data-bd2-hub]').forEach(hub => {
   draw();
   show(0);
   start();
+});
+
+// Trang chủ, máy tính: MỘT lần lăn chuột (hoặc PageDown/PageUp) = chuyển đúng MỘT cụm, không tính lăn mạnh hay nhẹ, xa hay gần; mỗi cụm cao một
+// màn hình (CSS sections.css "Cuộn theo từng cụm"). "Một lần lăn" = một cử chỉ: chuỗi sự kiện wheel liên tiếp (nhiều nấc lăn nhanh, chuột cuộn mịn,
+// quán tính touchpad) chỉ chuyển một cụm; cử chỉ kết thúc khi ngừng lăn QUIET ms. Trong lúc đang trượt sang cụm mới mọi sự kiện lăn bị bỏ qua.
+// Điểm dừng: đầu trang, thanh menu chính (menu + Khám phá trên trang + Góc tuyển sinh + Giới thiệu), đầu từng cụm (ngay dưới menu ghim), cuối trang;
+// KHÔNG có điểm dừng bên trong cụm (cụm phải vừa một màn hình). Không chặn Ctrl + lăn (phóng to), lăn ngang, lăn trong hộp thoại, phím khi đang gõ.
+(() => {
+  const home = document.querySelector('.proposal-home');
+  if (!home || !home.querySelector(':scope > .bd2-hero')) return;
+  const wide = window.matchMedia('(min-width: 1024px) and (min-height: 600px)');
+  const reduced = prefersReducedMotion();
+  const QUIET = 320; // ms không có sự kiện lăn = hết một cử chỉ
+  const MIN_DELTA = 12; // bỏ qua cú chạm rất nhẹ trên touchpad (px tích lũy)
+  let animating = false, frame = 0;
+  let lastWheel = 0, gestureUsed = false, gestureSum = 0;
+
+  const stops = () => {
+    const y = window.scrollY;
+    const max = document.scrollingElement.scrollHeight - window.innerHeight;
+    const bar = home.querySelector('.bd2-menu-slot .quick-links');
+    const menu = bar ? bar.offsetHeight : 85;
+    const list = [0];
+    const slot = home.querySelector(':scope > .bd2-menu-slot');
+    if (slot) list.push(slot.getBoundingClientRect().top + y);
+    home.querySelectorAll(':scope > section:not(.bd2-hero):not(.bd2-intro)').forEach(section => list.push(section.getBoundingClientRect().top + y - menu));
+    list.push(max);
+    return [...new Set(list.map(v => Math.round(Math.min(max, Math.max(0, v)))))].sort((a, b) => a - b);
+  };
+
+  // Trượt bằng requestAnimationFrame thay vì scrollTo({ behavior: 'smooth' }): Chrome hoãn cuộn mượt có sẵn cho tới khi luồng sự kiện wheel
+  // (quán tính touchpad) dừng, khiến trang đứng yên rồi mới nhảy. Mỗi khung hình chỉ đặt vị trí cuộn (không đọc/đổi layout).
+  const ease = t => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+  const slide = target => {
+    cancelAnimationFrame(frame);
+    const from = window.scrollY;
+    const distance = target - from;
+    if (reduced || Math.abs(distance) < 2) { window.scrollTo({ top: target, behavior: 'instant' }); animating = false; return; }
+    const duration = Math.min(900, 450 + Math.abs(distance) * 0.25);
+    const start = performance.now();
+    animating = true;
+    const step = now => {
+      const progress = Math.min(1, (now - start) / duration);
+      window.scrollTo({ top: from + distance * ease(progress), behavior: 'instant' });
+      if (progress < 1) frame = requestAnimationFrame(step);
+      else animating = false;
+    };
+    frame = requestAnimationFrame(step);
+  };
+
+  const go = down => {
+    const y = window.scrollY;
+    const list = stops();
+    const target = down ? list.find(v => v > y + 2) : [...list].reverse().find(v => v < y - 2);
+    if (target !== undefined) slide(target);
+  };
+
+  window.addEventListener('wheel', event => {
+    if (!wide.matches || event.ctrlKey || Math.abs(event.deltaX) > Math.abs(event.deltaY) || event.deltaY === 0) return;
+    if (event.target instanceof Element && event.target.closest('[role="dialog"], dialog, [aria-modal="true"]')) return;
+    event.preventDefault();
+    const now = performance.now();
+    if (now - lastWheel > QUIET) { gestureUsed = false; gestureSum = 0; } // cử chỉ mới
+    lastWheel = now;
+    if (gestureUsed || animating) return; // cùng một cử chỉ, hoặc đang trượt: không chuyển thêm cụm
+    const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? window.innerHeight : 1;
+    gestureSum += event.deltaY * unit;
+    if (Math.abs(gestureSum) < MIN_DELTA) return;
+    gestureUsed = true;
+    go(gestureSum > 0);
+  }, { passive: false });
+
+  // Mỗi lần lăn là sang cụm khác (không dừng giữa cụm), nên mỗi cụm phải vừa phần màn hình dưới menu. Cụm nào cao hơn: thu đệm trên/dưới
+  // còn FIT_PAD (TIGHT_PAD nếu phải thu nhỏ nhiều); vẫn cao hơn (màn hình laptop thấp, cụm Đối tác dạng sơ đồ...) thì thu nhỏ cả khối nội dung
+  // bằng zoom (không nhỏ hơn MIN_ZOOM; các đường nối SVG của sơ đồ vẫn khớp vì zoom đổi cả layout).
+  // Chạy khi tải trang, đổi cỡ cửa sổ, font tải xong, đổi kiểu xem cụm Đối tác; không chạy theo từng khung hình.
+  const FIT_PAD = 24, TIGHT_PAD = 12, MIN_ZOOM = 0.7;
+  const fit = () => {
+    const bar = home.querySelector('.bd2-menu-slot .quick-links');
+    const room = window.innerHeight - (bar ? bar.offsetHeight : 85);
+    home.querySelectorAll(':scope > section:not(.bd2-hero):not(.bd2-intro)').forEach(section => {
+      const wrap = section.querySelector(':scope > .wrap');
+      section.style.paddingBlock = '';
+      if (wrap) wrap.style.zoom = '';
+      if (!wide.matches || !wrap) return;
+      const style = getComputedStyle(section);
+      const content = wrap.offsetHeight;
+      if (content + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) <= room + 1) return;
+      let pad = FIT_PAD;
+      if (content + 2 * pad > room + 1 && (room - 2 * pad) / content < 0.8) pad = TIGHT_PAD; // phải thu nhỏ nhiều: bớt đệm trước
+      section.style.paddingBlock = pad + 'px';
+      if (content + 2 * pad > room + 1) wrap.style.zoom = Math.max(MIN_ZOOM, (room - 2 * pad) / content).toFixed(3);
+    });
+  };
+  let fitQueued = 0;
+  const queueFit = () => { cancelAnimationFrame(fitQueued); fitQueued = requestAnimationFrame(fit); };
+  window.addEventListener('resize', queueFit);
+  window.addEventListener('load', queueFit);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(queueFit);
+  document.addEventListener('click', event => { if (event.target instanceof Element && event.target.closest('[data-bd2-view-btn]')) setTimeout(queueFit, 60); });
+  queueFit();
+
+  window.addEventListener('keydown', event => {
+    if (!wide.matches || event.altKey || event.ctrlKey || event.metaKey || !['PageDown', 'PageUp'].includes(event.key)) return;
+    if (event.target instanceof Element && event.target.closest('input, textarea, select, [contenteditable], [role="dialog"], dialog')) return;
+    event.preventDefault();
+    if (!animating && !event.repeat) go(event.key === 'PageDown');
+  });
+})();
+
+// Tab (trang Giới thiệu, data-bd2-tabs): bấm/←→/Home/End đổi tab; #<id panel> trên địa chỉ (menu "Giới thiệu" trỏ /gioi-thieu#<đường dẫn trang>) mở đúng tab;
+// đổi tab thì cập nhật #… bằng history.replaceState (không nhảy trang, không thêm lịch sử).
+document.querySelectorAll('[data-bd2-tabs]').forEach(box => {
+  const tabs = [...box.querySelectorAll('[role="tab"]')];
+  const panelOf = tab => document.getElementById(tab.getAttribute('aria-controls'));
+  const select = (tab, { focus = false, updateHash = true } = {}) => {
+    tabs.forEach(other => {
+      const on = other === tab;
+      other.setAttribute('aria-selected', on ? 'true' : 'false');
+      if (on) other.removeAttribute('tabindex'); else other.setAttribute('tabindex', '-1');
+      const panel = panelOf(other);
+      if (panel) panel.hidden = !on;
+    });
+    if (focus) tab.focus();
+    if (updateHash && window.history && history.replaceState) history.replaceState(null, '', '#' + tab.getAttribute('aria-controls'));
+  };
+  const fromHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const tab = id && tabs.find(item => item.getAttribute('aria-controls') === id);
+    if (tab) { select(tab, { updateHash: false }); box.scrollIntoView({ block: 'start' }); }
+  };
+  tabs.forEach((tab, index) => {
+    tab.addEventListener('click', () => select(tab));
+    tab.addEventListener('keydown', event => {
+      const move = { ArrowRight: 1, ArrowLeft: -1, Home: -index, End: tabs.length - 1 - index }[event.key];
+      if (move === undefined) return;
+      event.preventDefault();
+      select(tabs[(index + move + tabs.length) % tabs.length], { focus: true });
+    });
+  });
+  window.addEventListener('hashchange', fromHash);
+  fromHash();
 });

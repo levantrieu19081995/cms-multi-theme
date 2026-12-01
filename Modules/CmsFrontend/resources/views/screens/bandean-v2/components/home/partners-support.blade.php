@@ -25,7 +25,7 @@
         @endif
         <div class="bd2-pt-head">
             <div class="bd2-pt-eyebrow">{{ __('frontend.ui.ket_noi_de_cung_tien_xa') }}</div>
-            <h2 class="bd2-pt-title" id="partnersHeading"><span>{{ __('frontend.ui.doi_tac_va_don_vi_lien_ket') }}</span><svg class="bd2-pt-swoosh" viewBox="0 0 260 14" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 9 C 55 3, 150 2, 257 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></h2>
+            <h2 class="bd2-pt-title" id="partnersHeading"><span>{{ rtrim(__('frontend.ui.doi_tac_va_don_vi_lien_ket'), '.') }}</span><svg class="bd2-pt-swoosh" viewBox="0 0 260 14" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 9 C 55 3, 150 2, 257 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></h2>
             <p class="bd2-pt-intro">{{ __('frontend.ui.doi_tac_mang_luoi_hop_tac') }}</p>
         </div>
         @if($partnerCount > 0)
@@ -67,7 +67,7 @@
                     <div class="bd2-hubcopy">
                         <div class="bd2-pt-eyebrow">{{ __('frontend.ui.ket_noi_de_cung_tien_xa') }}</div>
                         <div class="bd2-hubcopy-main">
-                            <h2 class="bd2-list-title bd2-hubcopy-title">{!! preg_replace(['/&amp;/', '/\.$/'], ['<span class="bd2-hubcopy-accent">&amp;</span>', '<span class="bd2-hubcopy-accent">.</span>'], e(__('frontend.ui.doi_tac_hub_tieu_de'))) !!}</h2>
+                            <h2 class="bd2-list-title bd2-hubcopy-title">{!! preg_replace(['/&amp;/', '/\.$/'], ['<span class="bd2-hubcopy-accent">&amp;</span>', '<span class="bd2-hubcopy-accent">.</span>'], e(rtrim(__('frontend.ui.doi_tac_hub_tieu_de'), '.'))) !!}</h2>
                             <p class="bd2-hubcopy-sub">{{ __('frontend.ui.doi_tac_hub_phu_de') }}</p>
                             <p class="bd2-hubcopy-text">{{ __('frontend.ui.doi_tac_hub_mo_ta') }}</p>
                         </div>

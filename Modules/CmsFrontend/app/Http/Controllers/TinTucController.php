@@ -125,12 +125,8 @@ class TinTucController extends Controller
                 ->with('warning', __('messages.login_required'));
         }
 
-        // Tăng lượt xem nếu chưa xem
-        $sessionKey = 'post_' . $post->id . '_viewed';
-        if (!session()->has($sessionKey)) {
-            $post->increment('views');
-            session()->put($sessionKey, true);
-        }
+        // Lượt xem chi tiết bài: mỗi phiên một lần, không đếm bot, không đổi ngày cập nhật/không ghi nhật ký "Cập nhật" (xem PostViews).
+        \Modules\CmsFrontend\Support\PostViews::record($request, $post);
 
         // Nếu là bài viết
         if ($post->post_type == PostType::POST->value) {

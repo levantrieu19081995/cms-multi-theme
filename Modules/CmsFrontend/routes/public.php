@@ -15,6 +15,7 @@ use Modules\CmsFrontend\Http\Controllers\HinhAnhController;
 use Modules\CmsFrontend\Http\Controllers\VideoController;
 use Modules\CmsFrontend\Http\Controllers\SocialImageController;
 use Modules\CmsFrontend\Http\Controllers\KhaoSatPublicController;
+use Modules\CmsFrontend\Http\Controllers\GioiThieuController;
 
 /*
 |--------------------------------------------------------------------------
@@ -31,6 +32,8 @@ use Modules\CmsFrontend\Http\Controllers\KhaoSatPublicController;
 // those pages exist for the default language only.
 $localizedRoutes = function () {
     Route::get('/', [HomeController::class, 'index'])->name('trang-chu');
+    // Giới thiệu dạng tab (theme khai báo about_tabs trong screens.php; không khai báo thì 404).
+    Route::get('/gioi-thieu', [GioiThieuController::class, 'index'])->name('gioi-thieu');
     Route::get('/su-kien', [SuKienFEController::class, 'index'])->name('su-kien');
     Route::get('su-kien/{slug}', [SuKienFEController::class, 'detail'])->name('su-kien.chi-tiet');
 

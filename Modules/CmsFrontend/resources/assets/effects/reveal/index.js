@@ -5,8 +5,14 @@ import { createStagger } from '../stagger/index.js';
 import { countUp } from '../count-up/index.js';
 
 let instance = null;
+// Mốc hiện tiêu đề dùng chung cho instance duy nhất; lần gọi sau có truyền headingStart/headingRange thì cập nhật (thứ tự nạp auto/reveal.js và theme.js không quan trọng).
+const headingBand = { start: .95, range: .55 };
 
-export function initReveal({ stagger = .08, line = .92, pumpMs = 1600, countSelector = '[data-count]', countOptions } = {}) {
+// headingStart/headingRange: tiêu đề bắt đầu rõ khi đỉnh của nó lên tới headingStart * chiều cao màn hình và rõ hẳn sau thêm headingRange * chiều cao
+// màn hình (mặc định: rõ hẳn ở 40% từ trên xuống). Theme cuộn theo từng cụm (tiêu đề đứng yên giữa màn hình) truyền headingRange nhỏ hơn.
+export function initReveal({ stagger = .08, line = .92, pumpMs = 1600, countSelector = '[data-count]', countOptions, headingStart, headingRange } = {}) {
+  if (headingStart !== undefined) headingBand.start = headingStart;
+  if (headingRange !== undefined) headingBand.range = headingRange;
   if (instance) { instance.init(); return instance; }
   if (!('DOMMatrixReadOnly' in window)) return null;
 
@@ -16,7 +22,7 @@ export function initReveal({ stagger = .08, line = .92, pumpMs = 1600, countSele
   const updateHeadings = () => {
     const vh = window.innerHeight;
     headings.forEach(({ el, lines }) => {
-      const p = clamp((vh * .95 - el.getBoundingClientRect().top) / (vh * .55)), n = Math.floor(p * lines.length + .001);
+      const p = clamp((vh * headingBand.start - el.getBoundingClientRect().top) / (vh * headingBand.range)), n = Math.floor(p * lines.length + .001);
       lines.forEach((node, i) => node.classList.toggle('on', i < n));
     });
   };

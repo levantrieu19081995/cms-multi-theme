@@ -47,6 +47,31 @@ final class BandeanV2HomepageLayout extends AbstractThemeLayout
         ];
     }
 
+    /**
+     * Cụm có mục trong menu "trên trang" (đầu trang + cột mục lục bên phải, Support\SectionMenu): instance => neo (id của section trong
+     * renderer) và khóa chữ. Thứ tự và việc ẩn/hiện theo bố cục đang áp dụng; mọi cụm nội dung đều có mục (đầu trang hiện HEADER_INLINE mục đầu, phần còn lại trong nút "Thêm").
+     *
+     * @return array<string, array{id: string, label: string}>
+     */
+    public function sectionMenu(): array
+    {
+        return [
+            'introduction' => ['id' => 'gioi-thieu', 'label' => 'pages.gioi_thieu'],
+            'important-notices' => ['id' => 'thong-bao', 'label' => 'pages.thong_bao'],
+            'programs' => ['id' => 'dao-tao', 'label' => 'pages.dao_tao'],
+            'research' => ['id' => 'nghien-cuu', 'label' => 'pages.nghien_cuu'],
+            'news' => ['id' => 'tin-tuc', 'label' => 'pages.tin_tuc'],
+            'projects' => ['id' => 'de-an', 'label' => 'frontend.ui.bd2_menu_de_an'],
+            'admissions' => ['id' => 'tuyen-sinh', 'label' => 'pages.tuyen_sinh'],
+            'audience-links' => ['id' => 'lien-ket-nhanh', 'label' => 'frontend.ui.bd2_menu_lien_ket'],
+            'media' => ['id' => 'video-gioi-thieu', 'label' => 'frontend.ui.bd2_menu_video'],
+            'documents' => ['id' => 'van-ban', 'label' => 'frontend.ui.bd2_menu_van_ban'],
+            'partners-support' => ['id' => 'doi-tac', 'label' => 'frontend.ui.bd2_menu_doi_tac'],
+            'statistics' => ['id' => 'con-so-noi-bat', 'label' => 'frontend.ui.bd2_menu_con_so'],
+            'recruitment' => ['id' => 'tuyen-dung-nhan-su', 'label' => 'frontend.ui.bd2_tuyen_dung'],
+        ];
+    }
+
     public function defaultLayout(): array
     {
         return $this->layoutFrom([

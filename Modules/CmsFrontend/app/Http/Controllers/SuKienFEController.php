@@ -88,6 +88,9 @@ class SuKienFEController extends Controller
             ->where('posts.status', PostStatus::PUBLISHED->value)
             ->firstOrFail();
 
+        // Lượt xem chi tiết sự kiện (cùng cột posts.views và cùng quy tắc với bài viết, xem PostViews).
+        \Modules\CmsFrontend\Support\PostViews::record(request(), $post);
+
         $today = Carbon::today()->toDateString();
         $eventsToday = \Modules\CmsFrontend\Services\PublicEvents::today();
 

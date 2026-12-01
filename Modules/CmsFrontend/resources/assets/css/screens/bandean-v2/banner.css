@@ -30,6 +30,8 @@
 @media (max-width: 760px) { .proposal-public.sbut-public { --bd2-fs-min: 15.6px; } }
 
 /* ================= Đầu trang ================= */
+/* Chiều cao đầu trang (gồm viền dưới 1px): banner dùng cùng biến để đầu trang + banner luôn vừa một màn hình. 106px = 71px cũ + 50%. */
+.proposal-public.sbut-public { --bd2-header-h: 106px; }
 .proposal-public.sbut-public .bd2-header {
   height: auto;
   background: var(--bd2-cream);
@@ -43,11 +45,35 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  min-height: 70px;
+  min-height: calc(var(--bd2-header-h, 71px) - 1px);
   padding: 8px clamp(16px, 4.2vw, 56px);
 }
 .bd2-brand { display: inline-flex; align-items: center; gap: 14px; min-width: 0; color: var(--bd2-ink); }
 .proposal-public.sbut-public .bd2-brand img { width: auto; height: 50px; flex: none; object-fit: contain; }
+/* Liên kết tới các cụm trang chủ, nằm giữa tên trường và nút tìm kiếm; mục đang xem (scroll-spy, class .active) đậm màu xanh.
+   Tên trường (hai dòng ~890px, không thu nhỏ dưới cỡ chữ tối thiểu) + 7 liên kết + nút cần ~1900px: màn hình hẹp hơn thì ẩn các liên kết
+   để tên trường không bị cắt (menu chính và cột mục lục bên phải vẫn có). */
+.proposal-public.sbut-public .bd2-header .bd2-header-nav { display: none; } /* thắng .sbut-public .header nav của campus-base.css */
+@media (min-width: 1900px) {
+  .bd2-header-inner { gap: 12px; padding-inline: clamp(16px, 1.7vw, 32px); }
+  .proposal-public.sbut-public .bd2-brand { min-width: 0; flex: 0 1 auto; }
+  .proposal-public.sbut-public .bd2-brand-text { min-width: 0; }
+  .proposal-public.sbut-public .bd2-brand-text :is(b, small) { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .proposal-public.sbut-public .bd2-header .bd2-header-nav { display: flex; flex: none; align-items: center; gap: clamp(12px, 1vw, 18px); margin: 0 0 0 auto; padding: 0; }
+  .proposal-public.sbut-public .bd2-header-nav a { color: #6E8A78; font-size: .95rem; font-weight: 500; white-space: nowrap; text-decoration: none; transition: color 150ms ease; }
+  .proposal-public.sbut-public .bd2-header-nav a:hover { color: #075831; }
+  .proposal-public.sbut-public .bd2-header-nav a.active { color: #0B3B24; font-weight: 700; }
+  .bd2-header-nav + .bd2-header-actions { margin-left: 12px; }
+  .bd2-header-more { position: relative; }
+  .proposal-public.sbut-public .bd2-header-more summary { display: inline-flex; align-items: center; gap: 2px; color: #6E8A78; font-size: .95rem; font-weight: 500; white-space: nowrap; list-style: none; cursor: pointer; }
+  .bd2-header-more summary::-webkit-details-marker { display: none; }
+  .proposal-public.sbut-public .bd2-header-more summary:hover, .proposal-public.sbut-public .bd2-header-more:has(a.active) summary { color: #0B3B24; }
+  .bd2-header-more:has(a.active) summary { font-weight: 700; }
+  .bd2-header-more[open] summary i { transform: rotate(180deg); }
+  .bd2-header-more-list { position: absolute; top: calc(100% + 12px); right: 0; z-index: 40; display: grid; min-width: 180px; padding: 6px; border: 1px solid rgba(7, 88, 49, .14); border-radius: 12px; background: #fff; box-shadow: 0 18px 36px -18px rgba(7, 88, 49, .45); }
+  .proposal-public.sbut-public .bd2-header-more-list a { padding: 8px 12px; border-radius: 6px; }
+  .proposal-public.sbut-public .bd2-header-more-list a:hover { background: #F1F6F2; }
+}
 .bd2-brand-text { display: grid; gap: 3px; min-width: 0; }
 .bd2-brand-text b {
   font-size: clamp(.78rem, 1.1vw, .95rem);
@@ -97,7 +123,9 @@
   flex-direction: column;
   justify-content: flex-end;
   height: auto;
-  min-height: clamp(640px, 50vw, 800px);
+  /* Đầu trang + banner vừa đúng một màn hình (menu chính nằm ngay dưới mép màn hình); màn hình thấp vẫn giữ tối thiểu 560px. */
+  min-height: max(560px, calc(100vh - var(--bd2-header-h, 71px)));
+  min-height: max(560px, calc(100svh - var(--bd2-header-h, 71px)));
   background: var(--bd2-green-deep);
 }
 /* Phủ tông xanh: đậm ở bên trái (chỗ chữ), nhạt dần sang phải để vẫn thấy campus. */
@@ -132,7 +160,9 @@
   .proposal-public.sbut-public .bd2-hero h1.is-one-line,
   .proposal-public.sbut-public .bd2-hero .sbut-hero-heading.is-one-line { white-space: nowrap; }
 }
-.proposal-public.sbut-public .bd2-hero p { max-width: 26em; color: #eaf3ec; font-size: clamp(.9rem, 1.1vw, 1.02rem); line-height: 1.7; }
+.proposal-public.sbut-public .bd2-hero p { max-width: none; color: #eaf3ec; font-size: clamp(.9rem, 1.1vw, 1.02rem); line-height: 1.7; }
+/* Dòng mô tả dưới tiêu đề: một hàng ngang trên máy tính (ba ô lối tắt bên phải đã bỏ nên đủ chỗ); màn hình hẹp hơn thì tự xuống dòng. */
+@media (min-width: 1280px) { .proposal-public.sbut-public .bd2-hero p { white-space: nowrap; } }
 
 .proposal-public.sbut-public .bd2-hero .btn.gold {
   min-height: 48px;
@@ -151,30 +181,6 @@
 .proposal-public.sbut-public .bd2-hero .hero-buttons { flex-wrap: wrap; gap: 14px 22px; }
 .proposal-public.sbut-public .bd2-hero .btn.gold { white-space: nowrap; }
 
-/* Cột bên phải: ba lối tắt theo đối tượng (khẩu hiệu, ghi chú và chú thích ảnh đã bỏ). */
-.bd2-hero-side {
-  position: absolute;
-  top: clamp(130px, 14vw, 190px);
-  right: 0;
-  display: grid;
-  width: min(560px, 46%);
-  gap: 14px;
-}
-.bd2-hero-chips { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
-.bd2-hero-chips a {
-  display: grid;
-  gap: 4px;
-  min-height: 62px;
-  padding: 12px 14px;
-  border: 1px solid var(--bd2-glass-line);
-  border-radius: 10px;
-  background: var(--bd2-glass);
-  color: #fff;
-  transition: background-color 160ms ease, transform 160ms ease;
-}
-.bd2-hero-chips a:hover { background: rgba(255, 255, 255, .26); transform: translateY(-2px); }
-.bd2-hero-chips small { color: var(--bd2-gold-soft); font-size: .68rem; font-weight: 500; letter-spacing: .03em; }
-.bd2-hero-chips b { font-size: .86rem; font-weight: 700; line-height: 1.25; }
 
 /* Điều khiển slide: viên thuốc có đường nối các chấm. */
 .proposal-public.sbut-public .bd2-hero .sbut-hero-controls { position: relative; z-index: 2; margin-bottom: clamp(16px, 2vw, 26px); }
@@ -275,10 +281,33 @@
 }
 .proposal-public.sbut-public .admission-ticker .ticker-label i { font-size: 1.3rem; }
 .proposal-public.sbut-public .admission-ticker .text-button { color: var(--bd2-ink); font-weight: 700; }
+/* Chạy ngang tiêu đề tin tuyển sinh: chỉ đổi transform (compositor); track gồm hai bản danh sách giống nhau, dịch -50% là liền vòng. */
+.proposal-public.sbut-public .bd2-marquee .ticker-inner { display: flex; align-items: center; gap: 18px; }
+.proposal-public.sbut-public .bd2-marquee .ticker-label, .proposal-public.sbut-public .bd2-marquee .text-button { flex: none; }
+.bd2-marquee-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 32px, #000 calc(100% - 32px), transparent 100%);
+}
+.bd2-marquee-track { display: flex; width: max-content; animation: bd2-marquee var(--bd2-marquee-duration, 30s) linear infinite; }
+.bd2-marquee:hover .bd2-marquee-track, .bd2-marquee:focus-within .bd2-marquee-track { animation-play-state: paused; }
+.proposal-public.sbut-public .bd2-marquee-list { display: flex; flex: none; align-items: center; margin: 0; padding: 0; list-style: none; }
+.bd2-marquee-list li { display: inline-flex; align-items: center; white-space: nowrap; }
+.bd2-marquee-list li:after { content: ''; width: 6px; height: 6px; margin-inline: 22px; border-radius: 50%; background: var(--bd2-orange); opacity: .55; }
+.proposal-public.sbut-public .bd2-marquee-list a { color: var(--bd2-ink); font-weight: 500; text-decoration: none; }
+.proposal-public.sbut-public .bd2-marquee-list a:hover, .proposal-public.sbut-public .bd2-marquee-list a:focus-visible { color: var(--bd2-orange); text-decoration: underline; }
+@keyframes bd2-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .bd2-marquee-track { animation: none; }
+  .bd2-marquee-viewport { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .bd2-marquee-list[aria-hidden="true"] { display: none; }
+}
 
 /* ================= Máy tính bảng và điện thoại ================= */
 @media (max-width: 1023px) {
-  .bd2-hero-side { position: static; width: auto; margin-top: 22px; }
   .proposal-public.sbut-public .bd2-hero { min-height: 0; padding-bottom: 8px; }
   .bd2-hero .sbut-reference-slide { position: relative; inset: auto; }
   .proposal-public.sbut-public .bd2-hero .hero-content { height: auto; padding-bottom: 28px; }
@@ -293,8 +322,6 @@
   .bd2-brand-text b { font-size: .7rem; }
   .proposal-public.sbut-public .bd2-header-actions { gap: 8px; margin-left: auto; padding-left: 0; border-left: 0; }
   .bd2-login { min-height: 36px; padding: 0 14px; font-size: .78rem; }
-  .bd2-hero-chips { grid-template-columns: 1fr; }
-  .bd2-hero-chips a { min-height: 0; grid-template-columns: auto 1fr; align-items: baseline; gap: 8px; }
   .proposal-public.sbut-public .bd2-hero .slide-controls { gap: 12px; padding-inline: 12px; }
   .proposal-public.sbut-public .bd2-hero .slide-progress button { margin-left: 18px; }
   .proposal-public.sbut-public .bd2-hero .slide-progress button:first-child { margin-left: 26px; }
@@ -303,7 +330,7 @@
  
 }
 @media (prefers-reduced-motion: reduce) {
-  .bd2-hero-chips a, .bd2-login { transition: none; }
+  .bd2-login { transition: none; }
 }
 
 /* Hai chỗ xanh dương còn sót ở CSS khác (danh sách, video). */

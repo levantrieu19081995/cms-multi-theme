@@ -41,19 +41,21 @@ export function initObserverSpy(links, { activeClass = 'active', rootMargin = '-
 
 // Cột mục lục cố định: mục hiện lần lượt khi đỉnh cụm tới giữa màn hình, mục "đầu trang" hiện gần cuối trang.
 //   itemAttr: thuộc tính đích của mỗi mục; topValue: giá trị nghĩa là "lên đầu trang"; gate: phần tử mà sau khi cuộn khỏi (bottom <= 0) cột mới bật.
+//   all: true = khi cột bật thì hiện ĐỦ mọi mục ngay (mục đang xem vẫn theo vị trí cuộn); mặc định false = mục hiện dần khi cụm của nó tới giữa màn hình.
 // Class is-in / is-current và độ trễ so le do effect đặt; kiểu dáng và chuyển động thuộc CSS của theme.
-export function initSectionRail(rail, { itemAttr, topValue = 'top', gate = null, stagger = .08 } = {}) {
+export function initSectionRail(rail, { itemAttr, topValue = 'top', gate = null, stagger = .08, all = false } = {}) {
   if (!rail || !itemAttr || !markOnce(rail, 'sectionRailBound')) return null;
   const items = [...rail.querySelectorAll(`[${itemAttr}]`)]
     .map(link => ({ link, target: link.getAttribute(itemAttr) === topValue ? null : document.getElementById(link.getAttribute(itemAttr)) }))
     .filter(item => item.link.getAttribute(itemAttr) === topValue || item.target);
 
   const update = () => {
-    const vh = window.innerHeight, on = !gate || gate.getBoundingClientRect().bottom <= 0, atEnd = window.scrollY + vh >= document.documentElement.scrollHeight - vh * .25, show = [], hide = [];
+    const vh = window.innerHeight, on = !gate || gate.getBoundingClientRect().bottom <= 1, atEnd = window.scrollY + vh >= document.documentElement.scrollHeight - vh * .25, show = [], hide = [];
     let current = null;
     items.forEach(item => {
-      const shown = on && (item.target ? item.target.getBoundingClientRect().top <= vh * .5 : atEnd);
-      if (shown && item.target) current = item;
+      const reached = item.target ? item.target.getBoundingClientRect().top <= vh * .5 : atEnd;
+      const shown = on && (all || reached);
+      if (on && reached && item.target) current = item;
       if (item.link.classList.contains('is-in') !== shown) (shown ? show : hide).push(item);
     });
     show.forEach((item, k) => {

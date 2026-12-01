@@ -6,7 +6,7 @@
         <div class="bd2-list-head">
             <div>
                 <div class="bd2-list-eyebrow">{{ __('frontend.ui.nghien_cuu_doi_moi_sang_tao') }}</div>
-                <h2 class="bd2-list-title">{{ __('frontend.ui.thanh_tuu_nghien_cuu') }}</h2>
+                <h2 class="bd2-list-title">{{ rtrim(__('frontend.ui.thanh_tuu_nghien_cuu'), '.') }}</h2>
             </div>
             @if($sectionData['url'])
                 <a class="bd2-list-all" href="{{ $sectionData['url'] }}"><span>{{ __('frontend.ui.xem_tat_ca') }}</span></a>
