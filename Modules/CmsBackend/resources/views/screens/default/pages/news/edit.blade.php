@@ -1,5 +1,5 @@
 @extends('cmsbackend::screens.layout')
-@section('title', ($post->exists ? __('admin.ui.xu_ly_sp') : __('admin.ui.tao_sp')).mb_strtolower($heading).' – Khuyến nông')
+@section('title', ($post->exists ? __('admin.ui.xu_ly_sp') : __('admin.ui.tao_sp')).mb_strtolower($heading).__(' – Khuyến nông'))
 @section('vendor-style')
 @vite(Theme::asset(['assets/vendor/libs/ckeditor5/ckeditor5.css']))
 @endsection

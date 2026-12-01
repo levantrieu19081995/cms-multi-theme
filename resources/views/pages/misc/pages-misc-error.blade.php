@@ -5,7 +5,7 @@ $configData = Helper::appClasses();
 
 @extends('layouts/layoutMaster')
 
-@section('title', 'Không tìm thấy trang')
+@section('title', __('Không tìm thấy trang'))
 
 @section('page-style')
 <!-- Page -->
@@ -25,7 +25,7 @@ $configData = Helper::appClasses();
     <div class="d-flex flex-column align-items-center">
       <img src="{{ asset('assets/img/illustrations/misc-error-illustration.png' )}}" alt="misc-error" class="img-fluid z-1" width="190">
       <div>
-        <a href="{{url('/')}}" class="btn btn-primary text-center my-10">Về trang chủ</a>
+        <a href="{{url('/')}}" class="btn btn-primary text-center my-10">{{ __('Về trang chủ') }}</a>
       </div>
     </div>
   </div>

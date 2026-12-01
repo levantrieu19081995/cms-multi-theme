@@ -9,8 +9,8 @@ enum PublishType: string
     public function label(): string
     {
         return match ($this) {
-            static::PUBLISH_NOW => 'Xuất bản sau khi được duyệt',
-            static::SCHEDULE_PUBLICATION => 'Lên lịch xuất bản'
+            static::PUBLISH_NOW => __('Xuất bản sau khi được duyệt'),
+            static::SCHEDULE_PUBLICATION => __('Lên lịch xuất bản')
         };
     }
     // Hàm trả về danh sách object cho select option

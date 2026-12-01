@@ -1,6 +1,6 @@
 @extends('layouts/layoutMaster')
 
-@section('title', 'Nhật ký người dùng')
+@section('title', __('Nhật ký người dùng'))
 
 @section('vendor-style')
     @vite(Theme::asset(['assets/vendor/libs/select2/select2.scss']))
@@ -32,14 +32,14 @@
                                 <i class="ri-search-line"></i>
                             </span>
                             <input type="search" id="filter" name="filter" class="form-control"
-                                placeholder="Tìm kiếm..." aria-label="Tìm kiếm..." value="{{ request()->filter }}">
+                                placeholder="{{ __('Tìm kiếm...') }}" aria-label="{{ __('Tìm kiếm...') }}" value="{{ request()->filter }}">
                             <a href="#advanced-filter" class="btn btn-outline-secondary waves-effect bg-white text-none"
-                                type="button" data-bs-toggle="collapse" id="toggleFilter">Nâng cao</a>
+                                type="button" data-bs-toggle="collapse" id="toggleFilter">{{ __('Nâng cao') }}</a>
                         </div>
 
 
                         <button type="submit" class="btn btn-outline-secondary waves-effect waves-light bg-white">
-                            <span class="tf-icons ri-search-line ri-16px me-2"></span>Tìm
+                            <span class="tf-icons ri-search-line ri-16px me-2"></span>{{ __('Tìm') }}
                         </button>
                     </div>
                     {{-- <div class="collapse row @if (request()->users) show @endif" id="advanced-filter"> --}}
@@ -50,16 +50,16 @@
                                     placeholder="Từ ngày" value="{{ $fromDate }}"> --}}
                                 <input type="datetime-local" id="from_date" name="from_date" class="form-control"
                                     value="{{ $fromDate }}">
-                                <label for="roles">Từ ngày</label>
+                                <label for="roles">{{ __('Từ ngày') }}</label>
                             </div>
                         </div>
                         <div class="col-md-2 mb-5">
                             <div class="form-floating form-floating-outline">
                                 <input type="datetime-local" id="to_date" name="to_date" class="form-control"
-                                    placeholder="Từ ngày" value="{{ $toDate }}">
+                                    placeholder="{{ __('Từ ngày') }}" value="{{ $toDate }}">
                                 <input type="datetime-local" id="to_date" name="to_date" class="form-control"
                                     value="{{ $toDate }}">
-                                <label for="roles">Đến ngày</label>
+                                <label for="roles">{{ __('Đến ngày') }}</label>
                             </div>
                         </div>
                         <div class="col-md-8 mb-5">
@@ -73,7 +73,7 @@
                                         @endforeach
                                     @endisset
                                 </select>
-                                <label for="users">Người dùng</label>
+                                <label for="users">{{ __('Người dùng') }}</label>
                             </div>
                         </div>
                     </div>
@@ -84,9 +84,9 @@
                     <thead>
                         <tr>
                             <th style="width: 1%">STT</th>
-                            <th>Hoạt động</th>
-                            <th style="width: 200px">Người thực hiện</th>
-                            <th style="width: 200px">Thời gian thực hiện</th>
+                            <th>{{ __('admin.ui.hoat_dong_nhat_ky') }}</th>
+                            <th style="width: 200px">{{ __('Người thực hiện') }}</th>
+                            <th style="width: 200px">{{ __('Thời gian thực hiện') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -99,7 +99,7 @@
                                     @if ($activity->causer)
                                         {{ $activity->causer->name }}
                                     @else
-                                        Khách vãng lai
+                                        {{ __('Khách vãng lai') }}
                                     @endif
                                 </td>
                                 <td>
@@ -109,7 +109,7 @@
                         @endforeach
                         @if ($activities->isEmpty())
                             <tr>
-                                <td colspan="100">Không tìm thấy dữ liệu</td>
+                                <td colspan="100">{{ __('Không tìm thấy dữ liệu') }}</td>
                             </tr>
                         @endif
                     </tbody>

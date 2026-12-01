@@ -1,55 +1,55 @@
 @php
     $menuIcons = [
-        'ri-home-5-fill' => 'Trang chủ',
-        'ri-information-line' => 'Thông tin',
-        'ri-newspaper-line' => 'Tin tức',
-        'ri-calendar-event-line' => 'Sự kiện',
-        'ri-survey-line' => 'Khảo sát',
-        'ri-questionnaire-line' => 'Câu hỏi',
-        'ri-question-answer-line' => 'Hỏi đáp',
-        'ri-customer-service-2-line' => 'Liên hệ',
-        'ri-book-open-line' => 'Đào tạo / Tài liệu',
-        'ri-graduation-cap-line' => 'Tuyển sinh',
-        'ri-file-text-line' => 'Văn bản',
-        'ri-folder-open-line' => 'Thư mục',
-        'ri-gallery-line' => 'Thư viện ảnh',
+        'ri-home-5-fill' => __('Trang chủ'),
+        'ri-information-line' => __('Thông tin'),
+        'ri-newspaper-line' => __('Tin tức'),
+        'ri-calendar-event-line' => __('Sự kiện'),
+        'ri-survey-line' => __('Khảo sát'),
+        'ri-questionnaire-line' => __('Câu hỏi'),
+        'ri-question-answer-line' => __('Hỏi đáp'),
+        'ri-customer-service-2-line' => __('Liên hệ'),
+        'ri-book-open-line' => __('Đào tạo / Tài liệu'),
+        'ri-graduation-cap-line' => __('Tuyển sinh'),
+        'ri-file-text-line' => __('Văn bản'),
+        'ri-folder-open-line' => __('Thư mục'),
+        'ri-gallery-line' => __('Thư viện ảnh'),
         'ri-video-line' => 'Video',
-        'ri-image-line' => 'Hình ảnh',
-        'ri-service-line' => 'Dịch vụ',
-        'ri-team-line' => 'Tập thể',
-        'ri-user-line' => 'Cá nhân',
-        'ri-building-4-line' => 'Đơn vị',
-        'ri-government-line' => 'Tổ chức',
-        'ri-flask-line' => 'Nghiên cứu',
-        'ri-lightbulb-flash-line' => 'Sáng tạo',
-        'ri-computer-line' => 'Công nghệ',
-        'ri-briefcase-4-line' => 'Việc làm',
-        'ri-links-line' => 'Liên kết',
-        'ri-global-line' => 'Quốc tế',
-        'ri-map-pin-line' => 'Địa điểm',
-        'ri-phone-line' => 'Điện thoại',
+        'ri-image-line' => __('Hình ảnh'),
+        'ri-service-line' => __('Dịch vụ'),
+        'ri-team-line' => __('Tập thể'),
+        'ri-user-line' => __('Cá nhân'),
+        'ri-building-4-line' => __('Đơn vị'),
+        'ri-government-line' => __('Tổ chức'),
+        'ri-flask-line' => __('Nghiên cứu'),
+        'ri-lightbulb-flash-line' => __('Sáng tạo'),
+        'ri-computer-line' => __('Công nghệ'),
+        'ri-briefcase-4-line' => __('Việc làm'),
+        'ri-links-line' => __('Liên kết'),
+        'ri-global-line' => __('Quốc tế'),
+        'ri-map-pin-line' => __('Địa điểm'),
+        'ri-phone-line' => __('Điện thoại'),
         'ri-mail-line' => 'Email',
-        'ri-download-cloud-2-line' => 'Tải xuống',
-        'ri-search-line' => 'Tra cứu',
-        'ri-notification-3-line' => 'Thông báo',
-        'ri-bar-chart-box-line' => 'Thống kê',
-        'ri-settings-3-line' => 'Cài đặt',
+        'ri-download-cloud-2-line' => __('Tải xuống'),
+        'ri-search-line' => __('Tra cứu'),
+        'ri-notification-3-line' => __('Thông báo'),
+        'ri-bar-chart-box-line' => __('Thống kê'),
+        'ri-settings-3-line' => __('Cài đặt'),
     ];
 @endphp
 
 <div class="cms-menu-icon-picker mt-4" data-menu-icon-picker>
     <input type="hidden" name="icon" value="">
-    <label class="form-label fw-medium mb-2">Biểu tượng</label>
+    <label class="form-label fw-medium mb-2">{{ __('Biểu tượng') }}</label>
     <details class="border rounded-3 p-2">
         <summary class="cms-menu-icon-summary d-flex align-items-center gap-2 px-2 py-1">
             <i class="ri-magic-line fs-5" data-menu-icon-preview aria-hidden="true"></i>
-            <span data-menu-icon-label>Tự động theo tên menu</span>
+            <span data-menu-icon-label>{{ __('Tự động theo tên menu') }}</span>
         </summary>
         <div class="pt-3">
-            <input type="search" class="form-control form-control-sm mb-3" data-menu-icon-search placeholder="Tìm biểu tượng..." autocomplete="off">
+            <input type="search" class="form-control form-control-sm mb-3" data-menu-icon-search placeholder="{{ __('Tìm biểu tượng...') }}" autocomplete="off">
             <div class="cms-menu-icon-grid" data-menu-icon-grid>
-                <button type="button" class="cms-menu-icon-option is-active" data-icon="" data-label="Tự động theo tên menu" title="Tự động theo tên menu">
-                    <i class="ri-magic-line" aria-hidden="true"></i><span>Tự động</span>
+                <button type="button" class="cms-menu-icon-option is-active" data-icon="" data-label="{{ __('Tự động theo tên menu') }}" title="{{ __('Tự động theo tên menu') }}">
+                    <i class="ri-magic-line" aria-hidden="true"></i><span>{{ __('Tự động') }}</span>
                 </button>
                 @foreach ($menuIcons as $menuIcon => $menuIconLabel)
                     <button type="button" class="cms-menu-icon-option" data-icon="{{ $menuIcon }}" data-label="{{ $menuIconLabel }}" title="{{ $menuIconLabel }}">
@@ -59,7 +59,7 @@
             </div>
         </div>
     </details>
-    <small class="text-muted">Để tự động, giao diện sẽ chọn icon theo tên menu như hiện tại.</small>
+    <small class="text-muted">{{ __('Để tự động, giao diện sẽ chọn icon theo tên menu như hiện tại.') }}</small>
 </div>
 
 @once
@@ -82,7 +82,7 @@
                 const label = picker.querySelector('[data-menu-icon-label]');
                 if (preview) preview.className = value || 'ri-magic-line fs-5';
                 if (preview && value) preview.classList.add('fs-5');
-                if (label) label.textContent = selected?.dataset.label || 'Tự động theo tên menu';
+                if (label) label.textContent = selected?.dataset.label || @json(__('Tự động theo tên menu'));
             };
 
             window.syncMenuIconPickers = root => (root || document).querySelectorAll('[data-menu-icon-picker]').forEach(syncPicker);

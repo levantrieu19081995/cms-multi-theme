@@ -15,14 +15,14 @@
                 <input type="text" class="form-control" placeholder="Display name" name="title_{{ $menuLocale }}" maxlength="255" autocomplete="off">
                 <label>Display name ({{ $menuLocaleLabel }})</label>
             </div>
-            <small class="text-muted">Để trống thì mục này không hiện trong menu {{ $menuLocaleLabel }}; hệ thống không tự dịch.</small>
+            <small class="text-muted">{{ __('Để trống thì mục này không hiện trong menu :language; hệ thống không tự dịch.', ['language' => $menuLocaleLabel]) }}</small>
         </div>
     </div>
     @if ($withUrl ?? false)
         <div class="row">
             <div class="col mb-2">
                 <div class="form-floating form-floating-outline">
-                    <input type="text" class="form-control" placeholder="https://xxx.xxx hoặc /example" name="url_{{ $menuLocale }}" maxlength="255" autocomplete="off">
+                    <input type="text" class="form-control" placeholder="{{ __('https://xxx.xxx hoặc /example') }}" name="url_{{ $menuLocale }}" maxlength="255" autocomplete="off">
                     <label>Custom URL ({{ $menuLocaleLabel }})</label>
                 </div>
             </div>

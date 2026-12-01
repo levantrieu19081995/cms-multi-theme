@@ -40,7 +40,7 @@
     $cmsMetaUrl = \Modules\CmsBackend\Support\ModuleUrl::url()->current();
 @endphp
 
-<html lang="{{ app()->getLocale() }}"
+<html lang="{{ config('locales.html_lang.'.app()->getLocale(), app()->getLocale()) }}"
     class="cms-scrollbars-hidden {{ $configData['style'] }}-style {{ $contentLayout ?? '' }} {{ $navbarType ?? '' }} {{ $menuFixed ?? '' }} {{ $menuCollapsed ?? '' }} {{ $menuFlipped ?? '' }} {{ $menuOffcanvas ?? '' }} {{ $footerFixed ?? '' }} {{ $customizerHidden ?? '' }}"
     dir="{{ $configData['textDirection'] }}" data-theme="{{ $configData['theme'] }}"
     data-assets-path="{{ asset('/assets') . '/' }}" data-base-url="{{ \Modules\CmsBackend\Support\ModuleUrl::url('/') }}" data-framework="laravel"

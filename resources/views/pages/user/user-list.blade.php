@@ -1,6 +1,6 @@
 @extends('layouts/layoutMaster')
 
-@section('title', 'Người dùng')
+@section('title', __('Người dùng'))
 
 @section('vendor-style')
     @vite(Theme::asset(['assets/vendor/libs/select2/select2.scss']))
@@ -32,12 +32,12 @@
 
         swalWithBootstrapButtons
             .fire({
-                title: 'Bạn có chắc muốn xóa?',
-                text: 'Dữ liệu đã xóa sẽ không thể phục hồi!',
+                title: @json(__('Bạn có chắc muốn xóa?')),
+                text: @json(__('Dữ liệu đã xóa sẽ không thể phục hồi!')),
                 icon: 'warning',
                 showCancelButton: true,
-                confirmButtonText: 'Đồng ý',
-                cancelButtonText: 'Hủy',
+                confirmButtonText: @json(__('Đồng ý')),
+                cancelButtonText: @json(__('Hủy')),
                 reverseButtons: false
             })
             .then(result => {
@@ -153,15 +153,15 @@
                         <span class="input-group-text" id="basic-addon-search31">
                             <i class="ri-search-line"></i>
                         </span>
-                        <input type="search" id="filter" name="filter" class="form-control" placeholder="Tìm kiếm..."
-                            aria-label="Tìm kiếm..." value="{{ request()->filter }}">
+                        <input type="search" id="filter" name="filter" class="form-control" placeholder="{{ __('Tìm kiếm...') }}"
+                            aria-label="{{ __('Tìm kiếm...') }}" value="{{ request()->filter }}">
                         <a href="#advanced-filter" class="btn btn-outline-secondary waves-effect bg-white text-none"
-                            type="button" data-bs-toggle="collapse" id="toggleFilter">Nâng cao</a>
+                            type="button" data-bs-toggle="collapse" id="toggleFilter">{{ __('Nâng cao') }}</a>
                     </div>
 
 
                     <button type="submit" class="btn btn-outline-secondary waves-effect waves-light bg-white">
-                        <span class="tf-icons ri-search-line ri-16px me-2"></span>Tìm
+                        <span class="tf-icons ri-search-line ri-16px me-2"></span>{{ __('Tìm') }}
                     </button>
                 </div>
                 <div class="collapse row @if (request()->roles || request()->userStatuses) show @endif" id="advanced-filter">
@@ -174,7 +174,7 @@
                                         @if ($role['selected']) selected @endif>{{ $role->name }}</option>
                                 @endforeach
                             </select>
-                            <label for="roles">Vai trò</label>
+                            <label for="roles">{{ __('Vai trò') }}</label>
                         </div>
                     </div>
                     <div class="col-md-6 mb-5">
@@ -188,7 +188,7 @@
                                     </option>
                                 @endforeach
                             </select>
-                            <label for="userStatus">Trạng thái</label>
+                            <label for="userStatus">{{ __('Trạng thái') }}</label>
                         </div>
                     </div>
                 </div>
@@ -197,7 +197,7 @@
                         {{-- @can(PermissionsEnum::THEM_MON_HOC->label()) --}}
                         <a href="{{ route('users.create') }}"
                             type="button"class="btn btn-primary waves-effect text-none">
-                            <span class="tf-icons ri-add-line ri-16px me-2"></span>Thêm mới
+                            <span class="tf-icons ri-add-line ri-16px me-2"></span>{{ __('Thêm mới') }}
                         </a>
                         {{-- @endcan --}}
                     </div>
@@ -209,12 +209,12 @@
                     <thead>
                         <tr>
                             <th style="width: 1%">STT</th>
-                            <th>Tên người dùng</th>
-                            <th>Tên đăng nhập</th>
+                            <th>{{ __('Tên người dùng') }}</th>
+                            <th>{{ __('Tên đăng nhập') }}</th>
                             <th>Email</th>
-                            <th>Vai trò</th>
-                            <th style="width: 100px">Trạng thái</th>
-                            <th style="width: 80px;">Hành động</th>
+                            <th>{{ __('Vai trò') }}</th>
+                            <th style="width: 100px">{{ __('Trạng thái') }}</th>
+                            <th style="width: 80px;">{{ __('Hành động') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -271,10 +271,10 @@
                                             </a> --}}
                                             <a href="{{ route('users.edit', $user) }}" class="dropdown-item" 
                                                 data-reload-table="main-table">
-                                                <i class="ri-edit-box-line me-2"></i><span>sửa</span>
+                                                <i class="ri-edit-box-line me-2"></i><span>{{ __('sửa') }}</span>
                                             </a>
                                             <a href="javascript:void(0)" class="dropdown-item" onclick="confirmDelete({{ $user->id }})">
-                                                <i class="ri-delete-bin-7-line me-2"></i><span>Xóa</span>
+                                                <i class="ri-delete-bin-7-line me-2"></i><span>{{ __('Xóa') }}</span>
                                             </a>
 
                                             {{-- <a href="javascript:void(0)" class="dropdown-item delete-record"
@@ -311,7 +311,7 @@
                         @endforeach
                         @if ($users->isEmpty())
                             <tr>
-                                <td colspan="100">Không tìm thấy dữ liệu</td>
+                                <td colspan="100">{{ __('Không tìm thấy dữ liệu') }}</td>
                             </tr>
                         @endif
                     </tbody>

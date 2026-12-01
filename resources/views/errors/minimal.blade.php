@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
 
-    <title>@yield('title', 'Trang lỗi')</title>
+    <title>@yield('title', __('Trang lỗi'))</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     {{-- <script src="https://unpkg.com/@dotlottie/player-component@2.7.12/dist/dotlottie-player.mjs" type="module"></script> --}}
@@ -51,18 +51,17 @@
                             @yield('code', '404')
                         </div>
                         <div class="text-uppercase text-muted">
-                            @yield('message', 'Không tìm thấy')
+                            @yield('message', __('Không tìm thấy'))
                         </div>
                     </div>
                     <p class="text-muted mb-4">
-                        Rất tiếc, chúng tôi không thể tìm thấy trang bạn yêu cầu.
-                        Vui lòng kiểm tra đường dẫn hoặc quay lại trang trước.
+                        {{ __('Rất tiếc, chúng tôi không thể tìm thấy trang bạn yêu cầu. Vui lòng kiểm tra đường dẫn hoặc quay lại trang trước.') }}
                     </p>
                     <a href="{{ url('/') }}" class="btn btn-primary">
-                        Về trang chủ
+                        {{ __('Về trang chủ') }}
                     </a>
                     <button onclick="history.back()" class="btn btn-secondary ms-2 mt-sm-0">
-                        Trở lại
+                        {{ __('Trở lại') }}
                     </button>
                 </div>
             </div>

@@ -13,9 +13,9 @@ enum PostType: string
     public function label(): string
     {
         return match ($this) {
-            static::POST => 'Bài viết',
-            static::PAGE => 'Trang',
-            static::IMAGE => 'Thư viện ảnh',
+            static::POST => __('Bài viết'),
+            static::PAGE => __('Trang'),
+            static::IMAGE => __('Thư viện ảnh'),
             static::VIDEO => 'Video',
             static::BANNER => 'Banner',
             static::EVENT => 'event',

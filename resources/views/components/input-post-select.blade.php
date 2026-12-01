@@ -1,7 +1,7 @@
 @props(['disabled' => false, 'value' => '', 'label' => '', 'callback' => 'postSelectCallback', 'displayMode' => 'input-group', 'type' => \App\Enums\PostType::POST->value])
 
 @php
-    $label = $label ?: 'Chọn ' . \App\Enums\PostType::tryFrom($type)->label();
+    $label = $label ?: __('Chọn ') . \App\Enums\PostType::tryFrom($type)->label();
     $ranNum = rand(10, 1000);
     $id = 'account-input-' . $ranNum;
     $attributes['label'] = $attributes['name'] . '_label';
@@ -24,8 +24,8 @@
             style="background: white; cursor: pointer;"
             value="{{ $label }}">
     <input type="hidden" id="hash" data-value="{{ $id }}" {!! $attributes !!} value="{{ $value }}">
-    <button class="btn btn-outline-secondary waves-effect {{ $value ? '' : 'd-none' }}" type="button" data-clear="{{ $id }}">Bỏ chọn</button>
-    <button class="btn btn-outline-secondary waves-effect {{ $value ? 'd-none' : '' }}" type="button" data-id="{{ $id }}">Chọn</button>
+    <button class="btn btn-outline-secondary waves-effect {{ $value ? '' : 'd-none' }}" type="button" data-clear="{{ $id }}">{{ __('Bỏ chọn') }}</button>
+    <button class="btn btn-outline-secondary waves-effect {{ $value ? 'd-none' : '' }}" type="button" data-id="{{ $id }}">{{ __('Chọn') }}</button>
 </div>
 @else
 <input type="hidden" name="{{ $attributes['name'] }}_type" value="{{ $type }}">
@@ -35,7 +35,7 @@
 <script>
     if (document.querySelectorAll('button[data-clear={{ $id }}]').length > 0) {
         document.querySelectorAll('button[data-clear={{ $id }}]')[0].addEventListener('click', function (evt) {
-            document.querySelectorAll('[data-display={{ $id }}]')[0].value = 'Chọn tài khoản';
+            document.querySelectorAll('[data-display={{ $id }}]')[0].value = @json(__('Chọn tài khoản'));
             document.querySelectorAll('[data-value={{ $id }}]')[0].value = '';
             document.querySelectorAll('button[data-id={{ $id }}]')[0].classList.remove('d-none');
             document.querySelectorAll('button[data-clear={{ $id }}]')[0].classList.add('d-none');

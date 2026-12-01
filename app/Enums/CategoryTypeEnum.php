@@ -10,8 +10,8 @@ enum CategoryTypeEnum: string
     public function label(): string
     {
         return match ($this) {
-            self::CONG_BO => 'Tin công bố',
-            self::NOI_BO => 'Tin nội bộ',
+            self::CONG_BO => __('Tin công bố'),
+            self::NOI_BO => __('Tin nội bộ'),
         };
     }
 

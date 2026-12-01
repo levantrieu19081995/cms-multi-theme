@@ -9,7 +9,7 @@
     <!-- Chọn hình ảnh từ Laravel File Manager -->
     <div class="card-header align-items-center">
         <button type="button" id="lfm" data-input="thumbnailImage" data-preview="holder" class="btn btn-primary">
-            <i class="ri-image-add-fill"></i> Chọn ảnh</button>
+            <i class="ri-image-add-fill"></i> {{ __('Chọn ảnh') }}</button>
         <input id="thumbnailImage" name="images" class="form-control" type="hidden" name="filepath"
             value="{{ old('images') }}">
         <x-input-error :messages="$errors->get('images')" class="mt-2" />
@@ -18,7 +18,7 @@
     </div>
 
     <div class="card-body">
-        <h4 class="mb-5">Danh sách hình ảnh:</h4>
+        <h4 class="mb-5">{{ __('Danh sách hình ảnh:') }}</h4>
 
         <div class="row" id="image-preview-container">
             {{-- @if ($post->getMedia('images') != null)
@@ -39,7 +39,7 @@
     {{-- Nội dung hiển thị ở Card gốc trên bên phải --}}
     <div class="row mb-2">
         <div class="col-lg-3 col-md-12 col-sm-12">
-            <b>Hiển thị ở trang chủ:</b>
+            <b>{{ __('Hiển thị ở trang chủ:') }}</b>
 
         </div>
         <div class="col-lg-9 col-md-12 col-sm-12">

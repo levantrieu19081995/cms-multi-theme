@@ -232,6 +232,7 @@ return [
         'bd2_tien_ich' => 'Tiện ích',
         'bd2_loi_tat_danh_cho' => 'Lối tắt dành cho',
         'bd2_ten_tieng_anh' => 'South Binh Duong University of Technology',
+        'bd2_ten_truong' => 'Trường Đại học Công nghệ Nam Bình Dương',
         'bd2_xem_video_gioi_thieu' => 'Xem video giới thiệu về SBUT',
         // bandean-v2: tên viết tắt SBUT (các khóa *_nbdut còn dùng cho theme nam-binh-duong).
         'bd2_chao_mung_den_voi_sbut' => 'CHÀO MỪNG ĐẾN VỚI SBUT',

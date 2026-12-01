@@ -36,13 +36,12 @@
                     <input type="link" oninput="videoChange()" name="content"
                         value="{{ old('content') ?? $post->content }}" class="form-control" id="linkVideo"
                         placeholder="https://video">
-                    <label for="exampleFormControlInput1">Đường dẫn video</label>
+                    <label for="exampleFormControlInput1">{{ __('Đường dẫn video') }}</label>
                 </div>
             </div>
             <div class="tab-pane fade" id="navs-pills-within-card-link" role="tabpanel">
                 <button type="button" id="lfm" data-input="thumbnailVideo" data-type="video" data-preview="holder"
-                    class="btn btn-primary waves-effect waves-light"> <i class="ri-video-add-fill"></i>Chọn
-                    video</button>
+                    class="btn btn-primary waves-effect waves-light"> <i class="ri-video-add-fill"></i>{{ __('Chọn video') }}</button>
                 <input id="thumbnailVideo" name="videos" onchange="videoUploadChange()" class="form-control" type="hidden"
                     @if (isset($videos)) value="{{ $videos }}" @else value="{{ old('videos') }}" @endif>
             </div>
@@ -60,7 +59,7 @@
     {{-- Nội dung hiển thị ở Card gốc trên bên phải --}}
     <div class="row mb-2">
         <div class="col-lg-4 col-md-12 col-sm-12">
-            <b>Hiển thị ở trang chủ:</b>
+            <b>{{ __('Hiển thị ở trang chủ:') }}</b>
         </div>
         <div class="col-lg-8 col-md-12 col-sm-12">
             <label class="switch switch-success">

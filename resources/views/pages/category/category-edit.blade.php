@@ -51,7 +51,7 @@
                                     </option>
                                 @endforeach
                             </select>
-                            <label for="parent_id">Chuyên mục cha</label>
+                            <label for="parent_id">{{ __('Chuyên mục cha') }}</label>
                         </div>
 
                         <div class="form-floating form-floating-outline mb-6">
@@ -65,12 +65,12 @@
                                     </option>
                                 @endforeach
                             </select>
-                            <label for="catarogy_id">Loại chuyên mục</label>
+                            <label for="catarogy_id">{{ __('Loại chuyên mục') }}</label>
                         </div>
 
                         <div class="form-floating form-floating-outline mb-6">
                             <textarea name="description" class="form-control h-px-100" id="description">{{ old('description', $cate->description) }}</textarea>
-                            <label for="description">Mô tả</label>
+                            <label for="description">{{ __('Mô tả') }}</label>
                             <x-input-error :messages="$errors->get('description')" class="mt-2" />
                         </div>
                         {{-- <div class="form-floating form-floating-outline mb-6 form-password-toggle">
@@ -125,9 +125,9 @@
                         <hr class="m-0">
                         <div class="mt-6 d-flex justify-content-end gap-2">
                             <a href="{{ route('chuyen-muc.index') }}" type="button"
-                                class="btn btn-outline-secondary waves-effect text-none">Hủy bỏ</a>
+                                class="btn btn-outline-secondary waves-effect text-none">{{ __('Hủy bỏ') }}</a>
                             <button type="submit" class="btn btn-primary waves-effect waves-light" name="submit"
-                                value="cc">Lưu</button>
+                                value="cc">{{ __('Lưu') }}</button>
                         </div>
                     </div>
             </form>

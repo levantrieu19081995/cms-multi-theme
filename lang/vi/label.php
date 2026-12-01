@@ -34,6 +34,7 @@ return [
     'list_page' => 'Danh sách Trang',
     'list_image' => 'Danh sách thư viện ảnh',
     'list_video' => 'Danh sách thư viện video',
+    'Chọn trạng thái' => 'Chọn trạng thái',
 
 
 ];

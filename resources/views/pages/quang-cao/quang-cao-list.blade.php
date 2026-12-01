@@ -21,13 +21,13 @@
               <form action="" method="get">
                 <div class="input-group input-group-merge mb-6">
                   <span class="input-group-text" id="basic-addon-search31"><i class="ri-search-line"></i></span>
-                  <input type="text" id="filter" name="filter" class="form-control" placeholder="Tìm kiếm..." aria-label="Tìm kiếm..."
+                  <input type="text" id="filter" name="filter" class="form-control" placeholder="{{ __('Tìm kiếm...') }}" aria-label="{{ __('Tìm kiếm...') }}"
                     value="{{ request()->filter }}">
                 </div>
                 <div class="row">
                   <div class="mb-6">
-                    <button type="submit" class="btn btn-primary waves-effect waves-light">Tìm</button>
-                    <a href="{{ route('quang-cao.create') }}" type="button" class="btn btn-outline-secondary waves-effect">Thêm mới</a>
+                    <button type="submit" class="btn btn-primary waves-effect waves-light">{{ __('Tìm') }}</button>
+                    <a href="{{ route('quang-cao.create') }}" type="button" class="btn btn-outline-secondary waves-effect">{{ __('Thêm mới') }}</a>
                   </div>
                 </div>
               </form>
@@ -42,7 +42,7 @@
                             <th>{{ __('Vị trí hiển thị') }}</th>
                             <th>{{ __('Ngày bắt đầu') }}</th>
                             <th>{{ __('Ngày kết thúc') }}</th>
-                            <th style="width: 80px;">Hành động</th>
+                            <th style="width: 80px;">{{ __('Hành động') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -74,13 +74,13 @@
                                     </button>
                                     <div class="dropdown-menu dropdown-menu-end m-0" style="">
                                       <a href="{{ route('quang-cao.edit', $ad) }}" class="dropdown-item">
-                                        <i class="ri-edit-box-line me-2"></i><span>Sửa</span>
+                                        <i class="ri-edit-box-line me-2"></i><span>{{ __('Sửa') }}</span>
                                       </a>
                                       <a href="javascript:void(0)" class="dropdown-item delete-record"
                                           data-action="role-delete"
                                           data-id="{{ $ad->id }}"
                                           data-route="{{ route('quang-cao.destroy', $ad) }}">
-                                        <i class="ri-delete-bin-7-line me-2"></i><span>Xóa</span>
+                                        <i class="ri-delete-bin-7-line me-2"></i><span>{{ __('Xóa') }}</span>
                                       </a>
                                     </div>
                                   </div>
@@ -89,7 +89,7 @@
                         @endforeach
                         @if ($ads->isEmpty())
                           <tr>
-                            <td colspan="100">Không tìm thấy dữ liệu</td>
+                            <td colspan="100">{{ __('Không tìm thấy dữ liệu') }}</td>
                           </tr>
                         @endif
                     </tbody>

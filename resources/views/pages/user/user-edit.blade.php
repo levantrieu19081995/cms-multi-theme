@@ -3,7 +3,7 @@
 @endphp
 @extends('layouts/layoutMaster')
 
-@section('title', ($user->id ? 'Cập nhật' : 'Thêm mới') . ' người dùng')
+@section('title', ($user->id ? __('Cập nhật') : __('Thêm mới')) . __(' người dùng'))
 @section('vendor-style')
     @vite(Theme::asset(['assets/vendor/libs/select2/select2.scss']))
 @endsection
@@ -68,28 +68,28 @@
                 @endif
                 <div class="card mb-6">
                     <div class="card-header bg-primary d-flex flex-column justify-content-center">
-                        <h4 class="text-white text-uppercase mb-0">{{ $user->id ? 'Cập nhật' : 'Thêm mới' }} người dùng
+                        <h4 class="text-white text-uppercase mb-0">{{ $user->id ? __('Cập nhật') : __('Thêm mới') }} {{ __('người dùng') }}
                         </h4>
                     </div>
                     <div class="card-body">
-                        <h5 class="mb-4 mt-6">1. Thông tin tài khoản</h5>
+                        <h5 class="mb-4 mt-6">{{ __('1. Thông tin tài khoản') }}</h5>
                         <div class="form-floating form-floating-outline mb-6">
-                            <input type="text" class="form-control" id="name" name="name" placeholder="Họ và tên"
+                            <input type="text" class="form-control" id="name" name="name" placeholder="{{ __('Họ và tên') }}"
                                 autocomplete="off" value="{{ old('name') ?? $user->name }}">
-                            <label for="name">Tên người dùng</label>
+                            <label for="name">{{ __('Tên người dùng') }}</label>
                             <x-input-error :messages="$errors->get('name')" class="mt-2" />
                         </div>
                         <div class="form-floating form-floating-outline mb-6">
                             <input type="text" class="form-control" id="username" name="username" 
-                                placeholder="Tên đăng nhập" autocomplete="off"
+                                placeholder="{{ __('Tên đăng nhập') }}" autocomplete="off"
                                 value="{{ old('username', $user->username) }}">
 
-                            <label for="username">Tên đăng nhập</label>
+                            <label for="username">{{ __('Tên đăng nhập') }}</label>
                             <x-input-error :messages="$errors->get('username')" class="mt-2" />
                         </div>
                         <div class="form-floating form-floating-outline mb-6">
                             <input type="email" class="form-control" id="email" name="email"
-                                placeholder="Địa chỉ email" autocomplete="off" value="{{ old('email') ?? $user->email }}">
+                                placeholder="{{ __('Địa chỉ email') }}" autocomplete="off" value="{{ old('email') ?? $user->email }}">
 
                             <label for="email">Email</label>
                             <x-input-error :messages="$errors->get('email')" class="mt-2" />
@@ -100,7 +100,7 @@
                                     <x-theme::text-input type="password" id="password" name="password"
                                         placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;"
                                         autocomplete="off" />
-                                    <label for="password">Mật khẩu</label>
+                                    <label for="password">{{ __('Mật khẩu') }}</label>
                                 </div>
                                 <span class="input-group-text cursor-pointer"><i class="ri-eye-off-line"></i></span>
                             </div>
@@ -113,7 +113,7 @@
                                         name="password_confirmation"
                                         placeholder="&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;&#xb7;"
                                         autocomplete="off" />
-                                    <label for="password_confirmation">Nhập lại mật khẩu</label>
+                                    <label for="password_confirmation">{{ __('Nhập lại mật khẩu') }}</label>
                                 </div>
                                 <span class="input-group-text cursor-pointer"><i class="ri-eye-off-line"></i></span>
                             </div>
@@ -159,9 +159,9 @@
                         @endphp
 
 
-                        <h5 class="mb-4">2. Phân quyền người dùng</h5>
+                        <h5 class="mb-4">{{ __('2. Phân quyền người dùng') }}</h5>
                         <div class="form-floating form-floating-outline">
-                            <small class="text-light fw-medium d-block">Trạng thái</small>
+                            <small class="text-light fw-medium d-block">{{ __('Trạng thái') }}</small>
                             <div class="form-check form-switch mt-4">
                    
                                 <input 
@@ -171,12 +171,12 @@
                                     name="status" 
                                     value="1"
                                     @checked($precheckedStatus)>
-                                <label class="form-check-label" for="status">Hoạt động</label>
+                                <label class="form-check-label" for="status">{{ __('Hoạt động') }}</label>
                             </div>
                         </div>
 
                         <div class="form-floating form-floating-outline">
-                            <small class="text-light fw-medium d-block">Vai trò</small>
+                            <small class="text-light fw-medium d-block">{{ __('Vai trò') }}</small>
                
                             @foreach ($roles as $rIndex => $role)
                                 <div class="form-check form-check-primary mt-4">
@@ -197,9 +197,9 @@
                         <hr class="m-0">
                         <br />
 
-                        <h5 class="mb-4">3. Chọn chuyên mục</h5>  
+                        <h5 class="mb-4">{{ __('3. Chọn chuyên mục') }}</h5>  
                         <div class="mb-3">
-                            <button type="button" class="btn btn-sm btn-outline-primary" id="checkAllBtn">Chọn / Bỏ chọn tất cả</button>
+                            <button type="button" class="btn btn-sm btn-outline-primary" id="checkAllBtn">{{ __('Chọn / Bỏ chọn tất cả') }}</button>
                         </div> 
                     <div class="parent-checkbox" style="max-height: 500px; overflow-y: auto;">
                   
@@ -219,9 +219,9 @@
                     <div class="card-body">
                         <div class="d-flex justify-content-end gap-2">
                             <a href="{{ route('users.index') }}" type="button"
-                                class="btn btn-outline-secondary waves-effect text-none">Hủy bỏ</a>
+                                class="btn btn-outline-secondary waves-effect text-none">{{ __('Hủy bỏ') }}</a>
                             <button type="submit" class="btn btn-primary waves-effect waves-light" name="submit"
-                                value="cc">Lưu</button>
+                                value="cc">{{ __('Lưu') }}</button>
                         </div>
                     </div>
 

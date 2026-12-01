@@ -27,12 +27,12 @@
                                 <i class="ri-search-line"></i>
                             </span>
                             <input type="search" id="filter" name="filter" class="form-control"
-                                placeholder="Tìm kiếm..." aria-label="Tìm kiếm..." value="{{ request()->filter }}">
+                                placeholder="{{ __('Tìm kiếm...') }}" aria-label="{{ __('Tìm kiếm...') }}" value="{{ request()->filter }}">
 
                         </div>
 
                         <button type="submit" class="btn btn-outline-secondary waves-effect waves-light bg-white">
-                            <span class="tf-icons ri-search-line ri-16px me-2"></span>Tìm
+                            <span class="tf-icons ri-search-line ri-16px me-2"></span>{{ __('Tìm') }}
                         </button>
                     </div>
                 </form>

@@ -19,7 +19,7 @@
     };
 @endphp
 <div class="mt-6 mb-6">
-    <ul class="nav nav-tabs mb-4" role="tablist" aria-label="Ngôn ngữ">
+    <ul class="nav nav-tabs mb-4" role="tablist" aria-label="{{ __('Ngôn ngữ') }}">
         @foreach ($tabs as $code => $label)
             <li class="nav-item" role="presentation">
                 <button class="nav-link @if($code === $activeLocale) active @endif" type="button" role="tab" id="category-lang-tab-{{ $code }}" data-bs-toggle="tab" data-bs-target="#category-lang-pane-{{ $code }}" aria-controls="category-lang-pane-{{ $code }}" aria-selected="{{ $code === $activeLocale ? 'true' : 'false' }}">{{ $label }}</button>
@@ -42,7 +42,7 @@
                         <label for="slug-{{ $code }}">Slug ({{ $label }})</label>
                         <x-input-error :messages="$errors->get('translations.'.$code.'.slug')" class="mt-2" />
                     </div>
-                    <p class="text-muted small mb-0">Để trống toàn bộ nếu chưa có bản {{ $label }}. Đường dẫn bỏ trống sẽ tự tạo từ tên; hệ thống không tự dịch.</p>
+                    <p class="text-muted small mb-0">{{ __('Để trống toàn bộ nếu chưa có bản :language. Đường dẫn bỏ trống sẽ tự tạo từ tên; hệ thống không tự dịch.', ['language' => $label]) }}</p>
                 @endunless
             </div>
         @endforeach

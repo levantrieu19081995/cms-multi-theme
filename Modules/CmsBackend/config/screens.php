@@ -72,8 +72,10 @@ return [
         'bandean-v2' => [
             'label' => 'Ban Đề án v2',
             'surfaces' => ['public'],
-            'version' => 25,
+            'version' => 26,
             'extends' => '_campus',
+            // Ngôn ngữ chỉ theme này có (config/locales.php `theme_only`): nút ZH, tab bản dịch tiếng Trung, địa chỉ /zh/...
+            'locales' => ['zh'],
             'home_sections' => [
                 'introduction' => 'gioi-thieu',
                 'programs' => 'chuong-trinh-dao-tao',

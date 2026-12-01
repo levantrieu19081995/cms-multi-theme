@@ -24,7 +24,7 @@ return [
         ],
     ],
     'multilingual' => [
-        'name' => 'Đa ngôn ngữ (Việt/English)',
+        'name' => 'Đa ngôn ngữ (Việt/English/中文)',
         'description' => 'Cho phép nội dung công khai có thêm ngôn ngữ phụ: nút chọn ngôn ngữ, tab và ô nhập bản dịch trong quản trị. Tắt thì chỉ còn tiếng Việt, dữ liệu bản dịch đã nhập vẫn được giữ.',
     ],
 ];

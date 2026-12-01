@@ -13,7 +13,7 @@
 
 @extends('layouts/layoutMaster')
 
-@section('title', 'Cấu hình menu')
+@section('title', __('Cấu hình menu'))
 @section('page-style')
     @vite(['resources/assets/css/menu-config.css'])
 @endsection
@@ -40,23 +40,23 @@
                 @endif
                 <div class="card mb-6">
                     <div class="card-header bg-primary d-flex flex-column justify-content-center">
-                        <h4 class="text-white text-uppercase mb-0">{{ $menu->id ? 'Cập nhật' : 'Thêm mới' }} menu</h4>
+                        <h4 class="text-white text-uppercase mb-0">{{ $menu->id ? __('Cập nhật') : __('Thêm mới') }} menu</h4>
                     </div>
                     <div class="card-body">
                         <div class="form-floating form-floating-outline mb-6 mt-6">
-                            <input type="text" class="form-control" id="name" name="name" placeholder="Họ và tên"
+                            <input type="text" class="form-control" id="name" name="name" placeholder="{{ __('Họ và tên') }}"
                                 autocomplete="off" value="{{ old('name') ?? $menu->name }}">
-                            <label for="name">Tên menu</label>
+                            <label for="name">{{ __('Tên menu') }}</label>
                             <x-input-error :messages="$errors->get('name')" class="mt-2" />
                         </div>
                         <div class="form-floating form-floating-outline mb-6">
-                            <textarea name="description" cols="30" rows="10" class="form-control h-px-100" placeholder="Mô tả">{{ old('description') ?? $menu->description }}</textarea>
-                            <label for="description">Mô tả</label>
+                            <textarea name="description" cols="30" rows="10" class="form-control h-px-100" placeholder="{{ __('Mô tả') }}">{{ old('description') ?? $menu->description }}</textarea>
+                            <label for="description">{{ __('Mô tả') }}</label>
                             <x-input-error :messages="$errors->get('description')" class="mt-2" />
                         </div>
                         <div class="form-floating form-floating-outline mb-6 d-none">
                             <textarea name="structure" id="structure" cols="30" rows="10" class="form-control h-px-100">{{ old('structure') ?? $menu->structure }}</textarea>
-                            <label for="structure">Cấu trúc</label>
+                            <label for="structure">{{ __('Cấu trúc') }}</label>
                         </div>
                         <div class="form-floating form-floating-outline mb-6">
                             <div>
@@ -64,7 +64,7 @@
                                     $checkedPositions = old('position') ?? $positions;
                                 @endphp
                                 @foreach ($moduleThemes as $module)
-                                    <small class="text-light fw-medium">Vị trí menu</small>
+                                    <small class="text-light fw-medium">{{ __('Vị trí menu') }}</small>
                                     @foreach ($module->ext->menu as $menuKey => $menuName)
                                         <div class="form-check mt-4">
                                             <input class="form-check-input" type="checkbox" value="1"
@@ -84,9 +84,9 @@
                     <div class="card-body">
                         <div class="mt-6 d-flex justify-content-end gap-2">
                             <a href="{{ route('menus.index') }}" type="button"
-                                class="btn btn-outline-secondary waves-effect text-none">Hủy bỏ</a>
+                                class="btn btn-outline-secondary waves-effect text-none">{{ __('Hủy bỏ') }}</a>
                             <button type="submit" class="btn btn-primary waves-effect waves-light" name="submit"
-                                value="cc">Lưu</button>
+                                value="cc">{{ __('Lưu') }}</button>
                         </div>
                     </div>
                 </div>
@@ -94,18 +94,18 @@
         </div>
         <div class="col-md-8">
             <div class="card mb-6">
-                <h5 class="card-header">Cấu trúc menu</h5>
+                <h5 class="card-header">{{ __('Cấu trúc menu') }}</h5>
                 <div class="card-body">
                     {{-- Các nút thêm mục: xuống dòng có khoảng cách, không dính nhau khi nhiều nút. --}}
                     <div class="d-flex flex-wrap gap-2 mb-4">
-                    <button class="btn btn-primary add-menu-item btn-xs" data-type="url">Thêm liên kết</button>
-                    <button class="btn btn-primary add-menu-item btn-xs" data-type="category">Thêm chuyên mục</button>
-                    <button class="btn btn-primary add-menu-item btn-xs" data-type="docs">Thêm nhóm văn bản</button>
+                    <button class="btn btn-primary add-menu-item btn-xs" data-type="url">{{ __('Thêm liên kết') }}</button>
+                    <button class="btn btn-primary add-menu-item btn-xs" data-type="category">{{ __('Thêm chuyên mục') }}</button>
+                    <button class="btn btn-primary add-menu-item btn-xs" data-type="docs">{{ __('Thêm nhóm văn bản') }}</button>
                     @if (collect($features ?? [])->contains('enabled', true))
                         <button class="btn btn-primary add-menu-item btn-xs" data-type="feature">{{ __('admin.menu_feature.add_button') }}</button>
                     @endif
                     @foreach ($menuItemTypes as $postType)
-                        <button class="btn btn-primary add-menu-item btn-xs" data-type="{{ $postType->value }}">Thêm
+                        <button class="btn btn-primary add-menu-item btn-xs" data-type="{{ $postType->value }}">{{ __('Thêm') }}
                             {{ $postType->label() }}</button>
                     @endforeach
                     </div>

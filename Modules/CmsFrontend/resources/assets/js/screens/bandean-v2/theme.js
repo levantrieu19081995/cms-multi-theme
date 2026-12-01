@@ -375,8 +375,10 @@ document.querySelectorAll('[data-bd2-hub]').forEach(hub => {
   const reduced = prefersReducedMotion();
   const QUIET = 320; // ms không có sự kiện lăn = hết một cử chỉ
   const MIN_DELTA = 12; // bỏ qua cú chạm rất nhẹ trên touchpad (px tích lũy)
-  let animating = false, frame = 0;
-  let lastWheel = 0, gestureUsed = false, gestureSum = 0;
+  const SETTLE = 180; // ms sau khi trượt xong mới nhận cử chỉ mới trong lúc vẫn đang lăn
+  const NOTCH = 50; // độ lớn một nấc lăn chuột (Chrome/Edge ~100, Firefox dòng x 40); quán tính touchpad lúc cuối nhỏ hơn
+  let animating = false, frame = 0, settledAt = 0;
+  let lastWheel = 0, lastAbs = 0, lastDir = 0, gestureUsed = false, gestureSum = 0;
 
   const stops = () => {
     const y = window.scrollY;
@@ -386,7 +388,10 @@ document.querySelectorAll('[data-bd2-hub]').forEach(hub => {
     const list = [0];
     const slot = home.querySelector(':scope > .bd2-menu-slot');
     if (slot) list.push(slot.getBoundingClientRect().top + y);
-    home.querySelectorAll(':scope > section:not(.bd2-hero):not(.bd2-intro)').forEach(section => list.push(section.getBoundingClientRect().top + y - menu));
+    // Cụm ngay sau dải Lời mời liên hệ (.cta) dùng chung màn hình với dải đó: điểm dừng là đầu dải, không thêm điểm dừng riêng.
+    home.querySelectorAll(':scope > section:not(.bd2-hero):not(.bd2-intro)').forEach(section => {
+      if (!section.matches('.cta + section')) list.push(section.getBoundingClientRect().top + y - menu);
+    });
     list.push(max);
     return [...new Set(list.map(v => Math.round(Math.min(max, Math.max(0, v)))))].sort((a, b) => a - b);
   };
@@ -398,7 +403,7 @@ document.querySelectorAll('[data-bd2-hub]').forEach(hub => {
     cancelAnimationFrame(frame);
     const from = window.scrollY;
     const distance = target - from;
-    if (reduced || Math.abs(distance) < 2) { window.scrollTo({ top: target, behavior: 'instant' }); animating = false; return; }
+    if (reduced || Math.abs(distance) < 2) { window.scrollTo({ top: target, behavior: 'instant' }); animating = false; settledAt = performance.now(); return; }
     const duration = Math.min(900, 450 + Math.abs(distance) * 0.25);
     const start = performance.now();
     animating = true;
@@ -406,7 +411,7 @@ document.querySelectorAll('[data-bd2-hub]').forEach(hub => {
       const progress = Math.min(1, (now - start) / duration);
       window.scrollTo({ top: from + distance * ease(progress), behavior: 'instant' });
       if (progress < 1) frame = requestAnimationFrame(step);
-      else animating = false;
+      else { animating = false; settledAt = performance.now(); }
     };
     frame = requestAnimationFrame(step);
   };
@@ -423,11 +428,18 @@ document.querySelectorAll('[data-bd2-hub]').forEach(hub => {
     if (event.target instanceof Element && event.target.closest('[role="dialog"], dialog, [aria-modal="true"]')) return;
     event.preventDefault();
     const now = performance.now();
-    if (now - lastWheel > QUIET) { gestureUsed = false; gestureSum = 0; } // cử chỉ mới
-    lastWheel = now;
-    if (gestureUsed || animating) return; // cùng một cử chỉ, hoặc đang trượt: không chuyển thêm cụm
     const unit = event.deltaMode === 1 ? 40 : event.deltaMode === 2 ? window.innerHeight : 1;
-    gestureSum += event.deltaY * unit;
+    const delta = event.deltaY * unit, abs = Math.abs(delta), dir = Math.sign(delta);
+    // Cử chỉ mới khi: ngừng lăn QUIET ms; đổi chiều; hoặc đã trượt xong (SETTLE ms) mà sự kiện cho thấy người dùng lăn tiếp có chủ ý:
+    // lực tăng lên (vuốt touchpad mới) hoặc nấc chuột đều (không giảm dần). Đuôi quán tính touchpad giảm dần nên vẫn bị bỏ qua —
+    // trước đây chỉ có điều kiện ngừng QUIET ms nên lăn liên tục / quán tính kéo dài làm trang "đứng" một lúc mới chịu chuyển.
+    const quiet = now - lastWheel > QUIET;
+    const reversed = lastDir !== 0 && dir !== lastDir;
+    const intent = abs > Math.max(lastAbs * 1.5, 8) || (abs >= NOTCH && abs >= lastAbs);
+    if (quiet || reversed || (gestureUsed && !animating && now - settledAt > SETTLE && intent)) { gestureUsed = false; gestureSum = 0; }
+    lastWheel = now; lastAbs = abs; lastDir = dir;
+    if (gestureUsed || animating) return; // cùng một cử chỉ, hoặc đang trượt: không chuyển thêm cụm
+    gestureSum += delta;
     if (Math.abs(gestureSum) < MIN_DELTA) return;
     gestureUsed = true;
     go(gestureSum > 0);
@@ -441,18 +453,22 @@ document.querySelectorAll('[data-bd2-hub]').forEach(hub => {
   const fit = () => {
     const bar = home.querySelector('.bd2-menu-slot .quick-links');
     const room = window.innerHeight - (bar ? bar.offsetHeight : 85);
-    home.querySelectorAll(':scope > section:not(.bd2-hero):not(.bd2-intro)').forEach(section => {
+    const cta = home.querySelector(':scope > section.cta');
+    const ctaHeight = cta && wide.matches ? cta.offsetHeight : 0;
+    home.style.setProperty('--bd2-cta-h', ctaHeight + 'px'); // cụm sau dải cta cao phần màn hình còn lại (sections.css)
+    home.querySelectorAll(':scope > section:not(.bd2-hero):not(.bd2-intro):not(.cta)').forEach(section => {
+      const space = section.matches('.cta + section') ? room - ctaHeight : room;
       const wrap = section.querySelector(':scope > .wrap');
       section.style.paddingBlock = '';
       if (wrap) wrap.style.zoom = '';
       if (!wide.matches || !wrap) return;
       const style = getComputedStyle(section);
       const content = wrap.offsetHeight;
-      if (content + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) <= room + 1) return;
+      if (content + parseFloat(style.paddingTop) + parseFloat(style.paddingBottom) <= space + 1) return;
       let pad = FIT_PAD;
-      if (content + 2 * pad > room + 1 && (room - 2 * pad) / content < 0.8) pad = TIGHT_PAD; // phải thu nhỏ nhiều: bớt đệm trước
+      if (content + 2 * pad > space + 1 && (space - 2 * pad) / content < 0.8) pad = TIGHT_PAD; // phải thu nhỏ nhiều: bớt đệm trước
       section.style.paddingBlock = pad + 'px';
-      if (content + 2 * pad > room + 1) wrap.style.zoom = Math.max(MIN_ZOOM, (room - 2 * pad) / content).toFixed(3);
+      if (content + 2 * pad > space + 1) wrap.style.zoom = Math.max(MIN_ZOOM, (space - 2 * pad) / content).toFixed(3);
     });
   };
   let fitQueued = 0;

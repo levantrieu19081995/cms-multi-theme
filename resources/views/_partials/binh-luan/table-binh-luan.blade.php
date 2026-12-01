@@ -21,7 +21,7 @@
     <tbody class="table-border-bottom-0">
         @if (!isset($comments) || $comments->isEmpty())
             <tr>
-                <td colspan="5" class="text-center">Không tìm thấy dữ liệu</td>
+                <td colspan="5" class="text-center">{{ __('Không tìm thấy dữ liệu') }}</td>
             </tr>
         @else
             @foreach ($comments as $index => $comment)

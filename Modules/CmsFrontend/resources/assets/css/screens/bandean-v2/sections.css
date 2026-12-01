@@ -1243,6 +1243,14 @@
     min-height: calc(100svh - var(--bd2-menu-h, 85px));
     scroll-margin-top: var(--bd2-menu-h, 85px);
   }
+  /* Lời mời liên hệ (khối cta, chỉ có khi chức năng Liên hệ bật) không phải một màn hình riêng: nó là dải gọn nằm trên cụm "Kết nối cùng Ban Đề án"
+     và hai cụm chung một màn hình (cụm liên hệ cao phần còn lại, --bd2-cta-h do theme.js đo; theme.js cũng coi hai cụm là một điểm dừng). */
+  #main-content > .proposal-home > section.cta:not(.bd2-hero):not(.bd2-intro) { display: block; min-height: 0; padding-block: 28px; }
+  #main-content > .proposal-home > section.cta + section:not(.bd2-hero):not(.bd2-intro) {
+    min-height: calc(100vh - var(--bd2-menu-h, 85px) - var(--bd2-cta-h, 0px));
+    min-height: calc(100svh - var(--bd2-menu-h, 85px) - var(--bd2-cta-h, 0px));
+    scroll-margin-top: 0;
+  }
   /* Mỗi lần lăn là sang cụm khác (không dừng giữa cụm) nên cụm phải vừa một màn hình: Chương trình đào tạo (4 thẻ xếp dọc) được thu gọn. */
   #main-content > .proposal-home > .bd2-programs { padding-block: 32px; }
   .bd2-programs .bd2-list-intro { margin: 8px 0 14px; }
@@ -1328,3 +1336,14 @@ html.reveal-ready .proposal-public.sbut-public .reveal-item {
   .bd2-about-tablist { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scrollbar-width: thin; }
   .proposal-public.sbut-public .bd2-about-tab { flex: none; }
 }
+
+/* ================= Trang tiếng Trung (/zh/..., <html lang="zh-Hans">; chỉ bandean-v2 có tiếng Trung) =================
+   Roboto cục bộ không có chữ Hán: khai báo rõ phông Hán giản thể của từng hệ điều hành ngay sau Roboto để chữ Hán đồng nhất
+   (chữ Latin, số vẫn là Roboto). Biểu tượng remixicon không bị ảnh hưởng (font-family của nó có !important).
+   Chữ Hán không có hoa/thường và không cần giãn chữ: bỏ letter-spacing; đoạn văn dài giãn dòng rộng hơn cho dễ đọc. */
+html:lang(zh) body.proposal-public.sbut-public,
+html:lang(zh) body.proposal-public.sbut-public :is(h1, h2, h3, h4, h5, h6, p, a, span, li, dt, dd, th, td, figcaption, blockquote, button, input, textarea, select, label, strong, small, em, summary, time) {
+  font-family: 'Roboto', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', 'Noto Sans CJK SC', 'Source Han Sans SC', sans-serif;
+  letter-spacing: normal;
+}
+html:lang(zh) body.proposal-public.sbut-public :is(.post-content, .ck-content, .bd2-about-content) :is(p, li) { line-height: 1.85; }

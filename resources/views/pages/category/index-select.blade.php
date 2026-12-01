@@ -4,7 +4,7 @@ $pageConfigs = ['myLayout' => 'blank'];
 
 @extends('layouts/layoutMaster')
 
-@section('title', 'Chuyên mục')
+@section('title', __('Chuyên mục'))
 
 @section('vendor-style')
 @vite(Theme::asset([
@@ -34,17 +34,16 @@ $pageConfigs = ['myLayout' => 'blank'];
       <form action="" method="get">
         <div class="input-group input-group-merge mb-6">
           <span class="input-group-text" id="basic-addon-search31"><i class="ri-search-line"></i></span>
-          <input type="text" id="filter" name="filter" class="form-control" placeholder="Tìm kiếm..."
-            aria-label="Tìm kiếm..." value="{{ request()->filter }}">
+          <input type="text" id="filter" name="filter" class="form-control" placeholder="{{ __('Tìm kiếm...') }}"
+            aria-label="{{ __('Tìm kiếm...') }}" value="{{ request()->filter }}">
           {{-- <a href="#advanced-filter" class="btn btn-outline-secondary waves-effect" type="button"
             data-bs-toggle="collapse">Nâng cao</a> --}}
         </div>
 
         <div class="row">
           <div class="mb-6">
-            <button type="submit" class="btn btn-primary waves-effect waves-light">Tìm</button>
-            <a href="{{ route('chuyen-muc.create') }}" type="button" class="btn btn-outline-secondary waves-effect">Thêm
-              mới</a>
+            <button type="submit" class="btn btn-primary waves-effect waves-light">{{ __('Tìm') }}</button>
+            <a href="{{ route('chuyen-muc.create') }}" type="button" class="btn btn-outline-secondary waves-effect">{{ __('Thêm mới') }}</a>
           </div>
         </div>
       </form>

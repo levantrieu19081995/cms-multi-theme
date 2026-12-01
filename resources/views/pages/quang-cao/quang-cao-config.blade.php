@@ -110,10 +110,10 @@
                   @method('put')
                 @endif
 
-                <h5 class="card-header">{{ $ad->id ? 'Cập nhật' : 'Thêm mới' }} {{ __('quảng cáo') }}</h5>
+                <h5 class="card-header">{{ $ad->id ? __('Cập nhật') : __('Thêm mới') }} {{ __('quảng cáo') }}</h5>
                 <div class="card-body">
                   <div class="form-floating form-floating-outline mb-6">
-                    <input type="text" class="form-control" id="name" name="title" placeholder="Quảng cáo số 1" autocomplete="off" value="{{ old('title') ?? $ad->title }}">
+                    <input type="text" class="form-control" id="name" name="title" placeholder="{{ __('Quảng cáo số 1') }}" autocomplete="off" value="{{ old('title') ?? $ad->title }}">
                     <label for="title">{{ __('Tên quảng cáo') }}</label>
                     <x-input-error :messages="$errors->get('title')" class="mt-2" />
                   </div>
@@ -128,7 +128,7 @@
                     <input class="form-control" name="start_date"
                       value="{{  old('start_date')?? $ad->start_date }}" type="datetime-local"
                       id="html5-datetime-local-input">
-                      <label for="start_date">Từ ngày</label>
+                      <label for="start_date">{{ __('Từ ngày') }}</label>
                     </div>
                   </div>
                  
@@ -137,15 +137,15 @@
                     <input class="form-control" name="end_date"
                       value="{{ old('end_date')?? $ad->end_date }}"
                       type="datetime-local" id="html5-datetime-local-input">
-                      <label for="end_date">Đến ngày</label>
+                      <label for="end_date">{{ __('Đến ngày') }}</label>
                     </div>
                   </div>
   
 
 
                   <div class="form-floating form-floating-outline mb-6">
-                    <textarea name="description" cols="30" rows="10" class="form-control h-px-100" placeholder="Mô tả">{{ old('description') ?? $ad->description }}</textarea>
-                    <label for="description">Mô tả</label>
+                    <textarea name="description" cols="30" rows="10" class="form-control h-px-100" placeholder="{{ __('Mô tả') }}">{{ old('description') ?? $ad->description }}</textarea>
+                    <label for="description">{{ __('Mô tả') }}</label>
                     <x-input-error :messages="$errors->get('description')" class="mt-2" />
                   </div>
                   
@@ -172,8 +172,8 @@
                 </div>
                 <hr class="m-0">
                 <div class="card-body">
-                  <button type="submit" class="btn btn-primary waves-effect waves-light" name="submit">Lưu</button>
-                  <a href="{{ route('quang-cao.index') }}" type="button" class="btn btn-outline-secondary waves-effect">Hủy bỏ</a>
+                  <button type="submit" class="btn btn-primary waves-effect waves-light" name="submit">{{ __('Lưu') }}</button>
+                  <a href="{{ route('quang-cao.index') }}" type="button" class="btn btn-outline-secondary waves-effect">{{ __('Hủy bỏ') }}</a>
                 </div>
              
             </div>
@@ -185,7 +185,7 @@
               </h5>
                <button type="button" id="lfm" data-input="thumbnail" data-preview="holder"
               style="border: thin dashed #cfd0d6;height: 35px; width: 100%;">
-              <i class="fa fa-picture-o"></i> Chọn ảnh
+              <i class="fa fa-picture-o"></i> {{ __('Chọn ảnh') }}
           </button>
             </div>
         
@@ -193,7 +193,7 @@
               value="{{ old('anhQuangCao') ??$ad->getFirstMediaUrl('anhQuangCaos') }}">
               <div id="holder" style="" class="img-avt aspect-ratio-16-9">
                 @if( old('anhQuangCao') || $ad->getFirstMediaUrl('anhQuangCaos'))
-                <img src="{{ old('anhQuangCao') ??$ad->getFirstMediaUrl('anhQuangCaos') }}" alt="Xem trước quảng cáo">
+                <img src="{{ old('anhQuangCao') ??$ad->getFirstMediaUrl('anhQuangCaos') }}" alt="{{ __('Xem trước quảng cáo') }}">
                 @endif
               </div>
                <x-input-error :messages="$errors->get('avatar')" class="mt-2" />

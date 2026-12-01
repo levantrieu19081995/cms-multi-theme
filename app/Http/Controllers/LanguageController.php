@@ -12,7 +12,7 @@ class LanguageController extends Controller
     public function switchLang($lang)
     {
         // Kiểm tra xem ngôn ngữ có hợp lệ hay không (có trong danh sách ngôn ngữ được hỗ trợ)
-        if (app(\App\Services\LocaleManager::class)->multilingualEnabled() && array_key_exists($lang, config('app.available_locales'))) {
+        if (app(\App\Services\LocaleManager::class)->multilingualEnabled() && app(\App\Services\LocaleManager::class)->isAdminLocale($lang)) {
             // Đặt ngôn ngữ trong session
             Session::put('locale', $lang);
 

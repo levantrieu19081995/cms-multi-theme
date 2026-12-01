@@ -1,5 +1,5 @@
 @extends('cmsbackend::shared.layouts/layoutMaster')
-@section('title', __('admin.ui.admin_site_title'))
+@section('title', __('admin.ui.quan_tri'))
 @php
     $colors = ['text-primary', 'text-success', 'text-danger', 'text-info', 'text-secondary', 'text-warning'];
 

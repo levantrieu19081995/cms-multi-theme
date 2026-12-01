@@ -30,7 +30,7 @@
                     alert('Cửa sổ cha chưa định nghĩa callback _postSelectCallback_{{ (int) request()->state }}(state, res)');
                 }
             } else {
-                alert('Không tìm thấy của sổ cha');
+                alert(@json(__('Không tìm thấy của sổ cha')));
             }
         }
     </script>
@@ -59,7 +59,7 @@
     <tbody class="table-border-bottom-0">
         @if (!isset($posts) || $posts->isEmpty())
             <tr>
-                <td colspan="5" class="text-center">Không tìm thấy dữ liệu</td>
+                <td colspan="5" class="text-center">{{ __('Không tìm thấy dữ liệu') }}</td>
             </tr>
         @else
             @foreach ($posts as $index => $post)
@@ -74,9 +74,9 @@
                             <p class="h6"><b><a
                                         href="{{ route($route . '.edit', $post) }}">{{ $post->title }}</a></b></p>
                             <p><i class="ri-calendar-event-line"></i>
-                                {{ $post->published_at ? 'Ngày xuất bản: ' . $post->published_at : 'Ngày tạo: ' . $post->created_at }}
+                                {{ $post->published_at ? __('Ngày xuất bản: ') . $post->published_at : __('Ngày tạo: ') . $post->created_at }}
                             </p>
-                            <p><i class="ri-information-line"></i> Trạng thái:
+                            <p><i class="ri-information-line"></i> {{ __('Trạng thái:') }}
                                 @if ($post->status == App\Enums\PostStatus::DRAFT->value)
                                     <span
                                         class="badge bg-label-secondary">{{ App\Enums\PostStatus::DRAFT->label() }}</span>
@@ -98,9 +98,9 @@
                                 @endif
                             </p>
                             @if ($type == 'post')
-                                <p><i class="ri-eye-line"></i> Lượt xem: {{ $post->views }}
+                                <p><i class="ri-eye-line"></i> {{ __('Lượt xem:') }} {{ $post->views }}
                                 @elseif($type == 'image')
-                                <p><i class="ri-numbers-line"></i> Số lượng hình ảnh:
+                                <p><i class="ri-numbers-line"></i> {{ __('Số lượng hình ảnh:') }}
                                     {{ $post->getMedia('images')->count() }}</p>
                             @endif
                         @endif

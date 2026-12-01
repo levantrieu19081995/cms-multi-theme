@@ -26,12 +26,12 @@
                                 <i class="ri-search-line"></i>
                             </span>
                             <input type="search" id="filter" name="filter" class="form-control"
-                                placeholder="Tìm kiếm..." aria-label="Tìm kiếm..." value="{{ request()->filter }}">
+                                placeholder="{{ __('Tìm kiếm...') }}" aria-label="{{ __('Tìm kiếm...') }}" value="{{ request()->filter }}">
 
                         </div>
 
                         <button type="submit" class="btn btn-outline-secondary waves-effect waves-light bg-white">
-                            <span class="tf-icons ri-search-line ri-16px me-2"></span>Tìm
+                            <span class="tf-icons ri-search-line ri-16px me-2"></span>{{ __('Tìm') }}
                         </button>
                     </div>
                 </form>
@@ -40,7 +40,7 @@
                 <div class="d-grid gap-2 d-md-flex justify-content-md-end mb-5">
                     {{-- @can(PermissionsEnum::THEM_MON_HOC->label()) --}}
                     <a href="{{ route('menus.create') }}" type="button"class="btn btn-primary waves-effect text-none">
-                        <span class="tf-icons ri-add-line ri-16px me-2"></span>Thêm mới
+                        <span class="tf-icons ri-add-line ri-16px me-2"></span>{{ __('Thêm mới') }}
                     </a>
                     {{-- @endcan --}}
                 </div>
@@ -50,11 +50,11 @@
                     <thead>
                         <tr>
                             <th style="width: 1%">STT</th>
-                            <th>Tên menu</th>
-                            <th>Mô tả</th>
-                            <th>Vị trí hiển thị</th>
-                            <th style="width: 180px">Ngày cập nhật</th>
-                            <th style="width: 80px;">Hành động</th>
+                            <th>{{ __('Tên menu') }}</th>
+                            <th>{{ __('Mô tả') }}</th>
+                            <th>{{ __('Vị trí hiển thị') }}</th>
+                            <th style="width: 180px">{{ __('Ngày cập nhật') }}</th>
+                            <th style="width: 80px;">{{ __('Hành động') }}</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -84,13 +84,13 @@
                                         </button>
                                         <div class="dropdown-menu dropdown-menu-end m-0" style="">
                                             <a href="{{ route('menus.edit', $menu) }}" class="dropdown-item">
-                                                <i class="ri-edit-box-line me-2"></i><span>Sửa</span>
+                                                <i class="ri-edit-box-line me-2"></i><span>{{ __('Sửa') }}</span>
                                             </a>
                                             <a href="javascript:void(0)" class="dropdown-item delete-record"
                                                 data-action="action-delete" data-id="{{ $menu->id }}"
                                                 data-route="{{ route('menus.destroy', $menu) }}"
                                                 data-reload-table="main-table">
-                                                <i class="ri-delete-bin-7-line me-2"></i><span>Xóa</span>
+                                                <i class="ri-delete-bin-7-line me-2"></i><span>{{ __('Xóa') }}</span>
                                             </a>
                                         </div>
                                     </div>
@@ -99,7 +99,7 @@
                         @endforeach
                         @if ($menus->isEmpty())
                             <tr>
-                                <td colspan="100">Không tìm thấy dữ liệu</td>
+                                <td colspan="100">{{ __('Không tìm thấy dữ liệu') }}</td>
                             </tr>
                         @endif
                     </tbody>

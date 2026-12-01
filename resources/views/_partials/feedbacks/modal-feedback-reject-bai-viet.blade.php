@@ -5,8 +5,8 @@
       <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       <div class="modal-body p-0">
         <div class="text-center mb-6">
-          <h4 class="mb-2">Phản hồi đến tác giả</h4>
-          <p>Nhập lý do không duyệt</p>
+          <h4 class="mb-2">{{ __('Phản hồi đến tác giả') }}</h4>
+          <p>{{ __('Nhập lý do không duyệt') }}</p>
         </div>
         <form action="{{ \Modules\CmsBackend\Support\ModuleUrl::route('bai-viet.reject', $post->id) }}" method="POST">
           @csrf
@@ -20,8 +20,8 @@
             </div>
           </div>
           <div class="col-12 d-flex flex-wrap justify-content-center gap-4 row-gap-4">
-            <button type="submit" class="btn btn-primary">Lưu lại</button>
-            <button type="reset" class="btn btn-outline-secondary btn-reset" data-bs-dismiss="modal" aria-label="Close">Hủy bỏ</button>
+            <button type="submit" class="btn btn-primary">{{ __('Lưu lại') }}</button>
+            <button type="reset" class="btn btn-outline-secondary btn-reset" data-bs-dismiss="modal" aria-label="Close">{{ __('Hủy bỏ') }}</button>
           </div>
         </form>
       </div>

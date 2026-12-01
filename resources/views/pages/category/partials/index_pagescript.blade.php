@@ -37,12 +37,12 @@ const _init = () => {
             animate__faster
         `
         },
-        title: "Bạn có chắc muốn xóa?",
-        text: "Dữ liệu đã xóa sẽ không thể phục hồi!",
+        title: @json(__('Bạn có chắc muốn xóa?')),
+        text: @json(__('Dữ liệu đã xóa sẽ không thể phục hồi!')),
         icon: "warning",
         showCancelButton: true,
-        confirmButtonText: "Đồng ý",
-        cancelButtonText: "Hủy",
+        confirmButtonText: @json(__('Đồng ý')),
+        cancelButtonText: @json(__('Hủy')),
         reverseButtons: false
     }).then((result) => {
         if (result.isConfirmed) {
@@ -60,7 +60,7 @@ const _init = () => {
 
         //     })
         //     .catch(er => {
-        //     toastr.error('Có lỗi xảy ra, không thể xóa');
+        //     toastr.error(@json(__('Có lỗi xảy ra, không thể xóa')));
         //     });
             fetch(url, { 
                 method: 'DELETE',
@@ -80,7 +80,7 @@ const _init = () => {
                 }
             })
             .catch(er => {
-                toastr.error('Có lỗi xảy ra, không thể xóa');
+                toastr.error(@json(__('Có lỗi xảy ra, không thể xóa')));
             });
         };
     });

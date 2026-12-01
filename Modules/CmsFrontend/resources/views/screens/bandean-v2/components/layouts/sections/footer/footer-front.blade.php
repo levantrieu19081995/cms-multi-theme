@@ -50,7 +50,7 @@
             <nav class="bd2-ft-col" aria-labelledby="bd2FtConnect">
                 <h4 id="bd2FtConnect"><i class="ri-share-circle-line" aria-hidden="true"></i><span>{{ __('frontend.ui.ket_noi_voi_nha_truong') }}</span></h4>
                 <ul>
-                    <li><a href="{{ $ftHome }}">{{ $ftSiteName ?? __('frontend.ui.truong_dai_hoc_cong_nghe').' '.__('frontend.ui.nam_binh_duong') }}</a></li>
+                    <li><a href="{{ $ftHome }}">{{ $ftSiteName ?? __('frontend.ui.bd2_ten_truong') }}</a></li>
                     @if ($ftRegistry->isEnabled('contact'))<li><a href="{{ route('cms.lien-he') }}">{{ __('frontend.ui.lien_he_gop_y') }}</a></li>@endif
                     <li><a href="{{ route('cms.frontend.vanban.index') }}">{{ __('frontend.ui.van_ban_tai_lieu') }}</a></li>
                     <li><a href="{{ route('cms.hinh-anh.danh-sach') }}">{{ __('frontend.ui.thu_vien_hinh_anh') }}</a></li>

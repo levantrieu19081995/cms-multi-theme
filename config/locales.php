@@ -11,7 +11,15 @@ return [
     'supported' => [
         'vi' => 'Tiếng Việt',
         'en' => 'English',
+        'zh' => '中文',
     ],
+
+    /**
+     * Languages offered only by the public themes that list them in `locales` (Modules/CmsBackend/config/screens.php),
+     * e.g. Chinese for bandean-v2. On any other theme they are absent from the switcher, the admin translation tabs and
+     * hreflang, and their /{locale}/... addresses answer 404 (EnsureLocaleOffered).
+     */
+    'theme_only' => ['zh'],
 
     /**
      * Transition to the translation tables as the official source (plan: Phase 15).
@@ -42,17 +50,20 @@ return [
     'og_locale' => [
         'vi' => 'vi_VN',
         'en' => 'en_US',
+        'zh' => 'zh_CN',
     ],
 
     /** Mã dùng cho thuộc tính lang/hreflang. */
     'html_lang' => [
         'vi' => 'vi',
         'en' => 'en',
+        'zh' => 'zh-Hans',
     ],
 
     /** Dublin Core language code (ISO 639-2). */
     'dc_language' => [
         'vi' => 'vie',
         'en' => 'eng',
+        'zh' => 'chi',
     ],
 ];

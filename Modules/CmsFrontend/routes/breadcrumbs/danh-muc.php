@@ -9,5 +9,5 @@ use Diglactic\Breadcrumbs\Generator as BreadcrumbTrail;
 
 Breadcrumbs::for('cms.danh-muc', function (BreadcrumbTrail $trail) {
     $trail->parent('cms.trang-chu');
-    $trail->push('Danh mục', \Modules\CmsBackend\Support\ModuleUrl::route('cms.danh-muc'));
+    $trail->push(__('Danh mục'), \Modules\CmsBackend\Support\ModuleUrl::route('cms.danh-muc'));
 });

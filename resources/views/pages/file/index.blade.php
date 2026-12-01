@@ -3,7 +3,7 @@
 @endphp
 @extends('layouts/layoutMaster')
 
-@section('title', 'Quản lý tập tin')
+@section('title', __('Quản lý tập tin'))
 @section('vendor-style')
     {{-- @vite(['resources/assets/vendor/?.css']) --}}
 @endsection

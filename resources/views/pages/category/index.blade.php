@@ -1,5 +1,5 @@
 @extends('layouts/layoutMaster')
-@section('title', 'Chuyên mục')
+@section('title', __('Chuyên mục'))
 @section('vendor-style')
     @vite(Theme::asset(['assets/vendor/libs/select2/select2.scss']))
 @endsection
@@ -33,19 +33,19 @@
                                 <i class="ri-search-line"></i>
                             </span>
                             <input type="search" id="filter" name="filter" class="form-control"
-                                placeholder="Tìm kiếm..." aria-label="Tìm kiếm..." value="{{ request()->filter }}">
+                                placeholder="{{ __('Tìm kiếm...') }}" aria-label="{{ __('Tìm kiếm...') }}" value="{{ request()->filter }}">
 
                         </div>
 
                         <button type="submit" class="btn btn-outline-secondary waves-effect waves-light bg-white">
-                            <span class="tf-icons ri-search-line ri-16px me-2"></span>Tìm
+                            <span class="tf-icons ri-search-line ri-16px me-2"></span>{{ __('Tìm') }}
                         </button>
                     </div>
 
                     <div class="d-grid gap-2 d-md-flex justify-content-md-end mb-5">
                         <a href="{{ route('chuyen-muc.create') }}" type="button"
                             class="btn btn-primary waves-effect text-none"><span
-                                class="tf-icons ri-add-line ri-16px me-2"></span>Thêm mới</a>
+                                class="tf-icons ri-add-line ri-16px me-2"></span>{{ __('Thêm mới') }}</a>
                     </div>
                 </form>
             </div>
@@ -55,9 +55,9 @@
                     <thead>
                         <tr class='text-center'>
                             <th style="width:5%">STT</th>
-                            <th>Tên chuyên mục</th>
-                            <th>Chuyên mục cha</th>
-                            <th>Loại chuyên mục</th>  
+                            <th>{{ __('Tên chuyên mục') }}</th>
+                            <th>{{ __('Chuyên mục cha') }}</th>
+                            <th>{{ __('Loại chuyên mục') }}</th>  
                             <th style="width:1%">{{ __('Hành động') }}</th>
                             {{-- <th>#</th> --}}
                         </tr>
@@ -79,7 +79,7 @@
                                     </td>
 
                                     <td class='text-center'>
-                                        {{ \App\Enums\CategoryTypeEnum::tryFrom($cate->loai_chuyen_muc)?->label() ?? 'Không xác định' }}
+                                        {{ \App\Enums\CategoryTypeEnum::tryFrom($cate->loai_chuyen_muc)?->label() ?? __('Không xác định') }}
                                     </td>
 
 
@@ -104,7 +104,7 @@
                         @endif
                         @if ($categories->isEmpty())
                             <tr>
-                                <td colspan="100">Không tìm thấy dữ liệu</td>
+                                <td colspan="100">{{ __('Không tìm thấy dữ liệu') }}</td>
                             </tr>
                         @endif
 

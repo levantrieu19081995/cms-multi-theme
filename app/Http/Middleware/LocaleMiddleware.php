@@ -33,13 +33,22 @@ class LocaleMiddleware
       $locale = $locales->default();
     } else {
       $locale = Session::get('locale', Cookie::get('locale', config('app.locale')));
+      if (! $locales->isAdminLocale($locale)) {
+        $locale = $locales->default();
+      }
     }
 
     App::setLocale($locale);
 
     // Remembered for the language switcher / first-visit hints; never used to resolve a public URL.
+    // One language for the whole visit: the language of the public page just viewed also becomes the administration language
+    // (opening "Quản trị" from /zh/... shows the administration in Chinese), and the administration links back to the site in
+    // its own language (LocaleManager::homeUrl).
     if ($locales->isPublicRequest($request) && $request->hasSession()) {
       Session::put('public_locale', $locale);
+      if ($locales->isAdminLocale($locale)) {
+        Session::put('locale', $locale);
+      }
     }
 
     return $next($request);

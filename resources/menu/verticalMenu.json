@@ -125,9 +125,9 @@
       "slug": ["users", "roles", "activities"],
       "roler": "user-manager",
       "submenu": [
-        { "slug": "roles.index", "name": "Vai trò", "url": "roles", "roler": "user-manager" },
-        { "slug": "users.index", "name": "Người dùng", "url": "users", "roler": "user-manager" },
-        { "slug": "activities.index", "name": "Nhật ký người dùng", "url": "activities", "roler": "user-manager" }
+        { "slug": "roles.index", "name": "Vai trò", "i18n": "admin.menu.vai_tro", "url": "roles", "roler": "user-manager" },
+        { "slug": "users.index", "name": "Người dùng", "i18n": "admin.menu.nguoi_dung", "url": "users", "roler": "user-manager" },
+        { "slug": "activities.index", "name": "Nhật ký người dùng", "i18n": "admin.menu.nhat_ky_nguoi_dung", "url": "activities", "roler": "user-manager" }
       ]
     },
     {

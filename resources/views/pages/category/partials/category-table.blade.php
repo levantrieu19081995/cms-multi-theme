@@ -10,8 +10,8 @@
         <thead>
             <tr>
                 <th style="width:5%">STT</th>
-                <th>Tên chuyên mục</th>
-                <th style="width: 30%">Chuyên mục cha</th>
+                <th>{{ __('Tên chuyên mục') }}</th>
+                <th style="width: 30%">{{ __('Chuyên mục cha') }}</th>
                 @if ($mode != 'select')
                 <th style="width: 10%">{{ __('Hành động') }}</th>
                 @endif
@@ -48,12 +48,12 @@
                                         <i class="ri-eye-line me-2"></i><span>Xem</span>
                                     </a>
                                     <a href="{{ route('chuyen-muc.edit', $cate) }}" class="dropdown-item">
-                                        <i class="ri-edit-box-line me-2"></i><span>Sửa</span>
+                                        <i class="ri-edit-box-line me-2"></i><span>{{ __('Sửa') }}</span>
                                     </a>
                                     <a href="javascript:void(0)" class="dropdown-item delete-record"
                                         data-action="menu-delete" data-id="{{ $cate->id }}"
                                         data-route="{{ route('chuyen-muc.destroy', $cate) }}">
-                                        <i class="ri-delete-bin-7-line me-2"></i><span>Xóa</span>
+                                        <i class="ri-delete-bin-7-line me-2"></i><span>{{ __('Xóa') }}</span>
                                     </a>
                                 </div>
                             </div>
@@ -64,7 +64,7 @@
             @endif
             @if ($categories->isEmpty())
                 <tr>
-                    <td colspan="100">Không tìm thấy dữ liệu</td>
+                    <td colspan="100">{{ __('Không tìm thấy dữ liệu') }}</td>
                 </tr>
             @endif
 

@@ -10,8 +10,8 @@ enum UserStatusEnum: int
   public function label(): string
     {
         return match ($this) {
-            static::ACTIVE => 'Hoạt động',
-            static::INACTIVE => 'Không hoạt động'
+            static::ACTIVE => __('Hoạt động'),
+            static::INACTIVE => __('Không hoạt động')
         };
     }
 }

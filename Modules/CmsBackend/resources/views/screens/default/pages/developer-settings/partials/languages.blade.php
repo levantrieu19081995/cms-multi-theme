@@ -33,7 +33,8 @@
                             <tbody>
                             @foreach ($language['locales'] as $locale)
                                 <tr><td><code>{{ $locale['code'] }}</code></td><td>{{ $locale['label'] }}</td>
-                                    <td>@if ($locale['default'])<span class="badge bg-label-primary">{{ __('admin.developer.language_default') }}</span>@elseif (! $language['enabled'])<span class="badge bg-label-secondary">{{ __('admin.developer.language_inactive') }}</span>@else<span class="badge bg-label-success">{{ __('admin.developer.language_active') }}</span>@endif</td></tr>
+                                    <td>@if ($locale['default'])<span class="badge bg-label-primary">{{ __('admin.developer.language_default') }}</span>@elseif (! $language['enabled'])<span class="badge bg-label-secondary">{{ __('admin.developer.language_inactive') }}</span>@elseif (! $locale['offered'])<span class="badge bg-label-secondary">{{ __('admin.developer.language_theme_not_current') }}</span>@else<span class="badge bg-label-success">{{ __('admin.developer.language_active') }}</span>@endif
+                                        @if ($locale['themes'] !== null)<div class="small text-muted mt-1">{{ __('admin.developer.language_theme_only', ['themes' => implode(', ', $locale['themes'])]) }}</div>@endif</td></tr>
                             @endforeach
                             </tbody>
                         </table>

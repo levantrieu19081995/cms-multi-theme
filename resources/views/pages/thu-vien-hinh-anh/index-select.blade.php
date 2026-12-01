@@ -49,24 +49,24 @@ $pageConfigs = ['myLayout' => 'blank'];
           
         <div class="input-group input-group-merge mb-6">
           <span class="input-group-text" id="basic-addon-search31"><i class="ri-search-line"></i></span>
-          <input type="text" id="filter" name="filter" class="form-control" placeholder="Tìm kiếm..."
-            aria-label="Tìm kiếm..." value="{{ request()->filter }}">
+          <input type="text" id="filter" name="filter" class="form-control" placeholder="{{ __('Tìm kiếm...') }}"
+            aria-label="{{ __('Tìm kiếm...') }}" value="{{ request()->filter }}">
           <a href="#advanced-filter" class="btn btn-outline-secondary waves-effect" type="button"
-            data-bs-toggle="collapse">Nâng cao</a>
+            data-bs-toggle="collapse">{{ __('Nâng cao') }}</a>
         </div>
         <div class="collapse row @if (request()->postStatuses || request()->userStatuses) show @endif"
           id="advanced-filter">
           <div class="col-md-6 mb-6">
             <div class="form-floating form-floating-outline">
               <select id="postStatus" name="postStatuses[]" class="select2 form-select form-select-lg"
-                placeholder="__('label.Chọn trạng thái')" data-allow-clear="true" multiple>
+                placeholder="{{ __('label.Chọn trạng thái') }}" data-allow-clear="true" multiple>
                 @foreach ($postStatuses as $status)
                 <option value="{{ Illuminate\Support\Str::toBase64($status['enum']->value) }}" @if ($status['selected'])
                   selected @endif>
                   {{ $status['enum']->label() }}</option>
                 @endforeach
               </select>
-              <label for="postStatus">Trạng thái</label>
+              <label for="postStatus">{{ __('Trạng thái') }}</label>
             </div>
           </div>
           <div class="col-md-6 mb-6">
@@ -80,13 +80,13 @@ $pageConfigs = ['myLayout' => 'blank'];
                 </option>
                 @endforeach
               </select>
-              <label for="category">Chuyên mục</label>
+              <label for="category">{{ __('Chuyên mục') }}</label>
             </div>
           </div>
         </div>
         <div class="row">
           <div class="mb-6">
-            <button type="submit" class="btn btn-primary waves-effect waves-light">Tìm</button>
+            <button type="submit" class="btn btn-primary waves-effect waves-light">{{ __('Tìm') }}</button>
           </div>
         </div>
       </form>

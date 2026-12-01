@@ -182,7 +182,15 @@ final class DeveloperSettingsController extends Controller
             'description' => $row['description'] ?? '',
             'icon' => $row['icon'] ?? 'ri-translate-2',
             'default' => $default,
-            'locales' => array_map(fn (string $code, string $label) => ['code' => $code, 'label' => $label, 'default' => $code === $default], array_keys($configured), $configured),
+            'locales' => array_map(function (string $code, string $label) use ($default, $locales): array {
+                // Theme-only language (config/locales.php `theme_only`, e.g. Chinese): the themes that offer it (screens.php `locales`)
+                // and whether the current public theme does.
+                $themes = in_array($code, (array) config('locales.theme_only', []), true)
+                    ? collect(config('cmsbackend.screens.themes', []))->filter(fn ($theme) => in_array($code, (array) ($theme['locales'] ?? []), true))->map(fn ($theme, $key) => $theme['label'] ?? $key)->values()->all()
+                    : null;
+
+                return ['code' => $code, 'label' => $label, 'default' => $code === $default, 'themes' => $themes, 'offered' => $themes === null || $locales->isSupported($code)];
+            }, array_keys($configured), $configured),
             'default_only' => (array) config('locales.default_only_routes', []),
         ];
     }

@@ -21,7 +21,7 @@ final class LocaleManager
      */
     public function supported(): array
     {
-        $configured = $this->configured();
+        $configured = $this->offered();
         if ($this->multilingualEnabled()) {
             return $configured;
         }
@@ -34,6 +34,87 @@ final class LocaleManager
     public function configured(): array
     {
         return (array) config('locales.supported', ['vi' => 'Tiếng Việt']);
+    }
+
+    /**
+     * The configured list without the theme-only languages (`locales.theme_only`) that the current public theme does not
+     * list in its `locales` (screens.php), e.g. Chinese exists only while the public theme is bandean-v2.
+     *
+     * @return array<string, string>
+     */
+    private function offered(): array
+    {
+        $configured = $this->configured();
+        $themeOnly = array_intersect(array_keys($configured), (array) config('locales.theme_only', []));
+        if ($themeOnly === []) {
+            return $configured;
+        }
+        $themeLocales = $this->themeLocales();
+        foreach ($themeOnly as $code) {
+            if ($code !== $this->default() && ! in_array($code, $themeLocales, true)) {
+                unset($configured[$code]);
+            }
+        }
+
+        return $configured;
+    }
+
+    /**
+     * Languages of the administration: config('app.available_locales') plus the theme-only languages the current public theme offers
+     * (Chinese while the public theme is bandean-v2). Only the default language when the multilingual feature is off.
+     *
+     * @return array<string, string> code => label
+     */
+    public function adminLocales(): array
+    {
+        $list = (array) config('app.available_locales', []);
+        if (! $this->multilingualEnabled()) {
+            return array_intersect_key($list, [$this->default() => true]) ?: [$this->default() => $this->default()];
+        }
+        $configured = $this->configured();
+        foreach ((array) config('locales.theme_only', []) as $code) {
+            if (isset($configured[$code]) && in_array($code, $this->themeLocales(), true)) {
+                $list[$code] = $configured[$code];
+            }
+        }
+
+        return $list;
+    }
+
+    public function isAdminLocale(?string $locale): bool
+    {
+        return $locale !== null && array_key_exists($locale, $this->adminLocales());
+    }
+
+    /** Public home page in the given language (/, /en, /zh...), the default language when the site does not offer it. */
+    public function homeUrl(?string $locale = null): string
+    {
+        $locale ??= app()->getLocale();
+        $prefix = $this->isSupported($locale) ? $this->prefixFor($locale) : $this->prefixFor($this->default());
+
+        return url($prefix === '' ? '/' : $prefix);
+    }
+
+    /** @return string[] extra languages of the current public theme; none when the theme cannot be resolved (no database, console) */
+    private function themeLocales(): array
+    {
+        $class = \Modules\CmsBackend\Services\ScreenTheme::class;
+        if (! class_exists($class)) {
+            return [];
+        }
+        $request = app()->bound('request') ? request() : null;
+        if ($request !== null && $request->attributes->has('_cms_theme_locales')) {
+            return $request->attributes->get('_cms_theme_locales');
+        }
+        try {
+            $theme = app($class)->key('public');
+            $locales = array_values((array) config('cmsbackend.screens.themes.'.$theme.'.locales', []));
+        } catch (\Throwable) {
+            return [];
+        }
+        $request?->attributes->set('_cms_theme_locales', $locales);
+
+        return $locales;
     }
 
     /**

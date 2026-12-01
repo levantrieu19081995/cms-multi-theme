@@ -26,7 +26,7 @@
         _init(); // Khởi tạo lại các sự kiện
       },
       error: function(xhr) {
-        toastr.error('Có lỗi xảy ra, không thể tìm kiếm');
+        toastr.error(@json(__('Có lỗi xảy ra, không thể tìm kiếm')));
       }
     });
     // Notiflix.Loading.remove();
@@ -64,12 +64,12 @@
             animate__faster
           `
         },
-        title: "Bạn có chắc muốn xóa?",
-        text: "Dữ liệu đã xóa sẽ không thể phục hồi!",
+        title: @json(__('Bạn có chắc muốn xóa?')),
+        text: @json(__('Dữ liệu đã xóa sẽ không thể phục hồi!')),
         icon: "warning",
         showCancelButton: true,
-        confirmButtonText: "Đồng ý",
-        cancelButtonText: "Hủy",
+        confirmButtonText: @json(__('Đồng ý')),
+        cancelButtonText: @json(__('Hủy')),
         reverseButtons: false
       }).then((result) => {
         if (result.isConfirmed) {
@@ -81,7 +81,7 @@
             })
             .catch(er => {
               console.log('er',er);
-              toastr.error('Có lỗi xảy ra, không thể xóa');
+              toastr.error(@json(__('Có lỗi xảy ra, không thể xóa')));
             });
         };
       });
@@ -102,7 +102,7 @@
         })
         .catch(er => {
           console.log('er',er);
-          toastr.error('Có lỗi xảy ra, không thể duyệt');
+          toastr.error(@json(__('Có lỗi xảy ra, không thể duyệt')));
         });
     });
     $('a[data-action=menu-reject]').on('click', function () {
@@ -122,7 +122,7 @@
         })
         .catch(er => {
           console.log('er',er);
-          toastr.error('Có lỗi xảy ra');
+          toastr.error(@json(__('Có lỗi xảy ra')));
         });
     });
  document.querySelectorAll('.btn-reply').forEach(button => {
@@ -177,19 +177,19 @@ document.querySelector('#replyModal form').addEventListener('submit', function (
               }
 
               // Xử lý UI hoặc thông báo thành công
-              // alert('Đã gửi trả lời thành công');
+              // alert(@json(__('Đã gửi trả lời thành công')));
               toastr.success(data.message);
               reloadTable();
               // Cập nhật danh sách bình luận nếu cần
           } else {
-              // alert('Đã xảy ra lỗi khi gửi trả lời.');
+              // alert(@json(__('Đã xảy ra lỗi khi gửi trả lời.')));
           }
       })
       .catch(error => {
           console.error('Error:', error);
           console.log(error);
-          toastr.error('Có lỗi xảy ra',error);
-          // alert('Đã xảy ra lỗi khi gửi trả lời.');
+          toastr.error(@json(__('Có lỗi xảy ra')),error);
+          // alert(@json(__('Đã xảy ra lỗi khi gửi trả lời.')));
       });
   });
   

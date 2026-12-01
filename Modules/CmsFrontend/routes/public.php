@@ -111,7 +111,7 @@ Route::group([], function () use ($localizedRoutes) {
     // Đăng ký theo danh sách cấu hình; chức năng "multilingual" tắt thì cms.feature trả 404 cho các route này.
     foreach (app(\App\Services\LocaleManager::class)->configuredAlternates() as $locale) {
         Route::prefix($locale)->name($locale.'.')
-            ->middleware(['cms.feature:multilingual', \Modules\CmsFrontend\Http\Middleware\ResolveLocalizedSlugs::class])
+            ->middleware(['cms.feature:multilingual', \Modules\CmsFrontend\Http\Middleware\EnsureLocaleOffered::class.':'.$locale, \Modules\CmsFrontend\Http\Middleware\ResolveLocalizedSlugs::class])
             ->group(function () use ($localizedRoutes) {
                 $localizedRoutes();
                 Route::get('/content-updating', [TinTucController::class, 'contentUpdating'])->name('content-updating');

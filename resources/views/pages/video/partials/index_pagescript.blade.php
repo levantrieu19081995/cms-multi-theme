@@ -27,7 +27,7 @@ $.ajax({
     _init(); // Khởi tạo lại các sự kiện
     },
     error: function(xhr) {
-    toastr.error('Có lỗi xảy ra, không thể tìm kiếm');
+    toastr.error(@json(__('Có lỗi xảy ra, không thể tìm kiếm')));
     }
 });
     // Notiflix.Loading.remove();
@@ -65,12 +65,12 @@ $('a[data-action=menu-delete]').on('click', function () {
         animate__faster
         `
     },
-    title: "Bạn có chắc muốn xóa?",
-    text: "Dữ liệu đã xóa sẽ không thể phục hồi!",
+    title: @json(__('Bạn có chắc muốn xóa?')),
+    text: @json(__('Dữ liệu đã xóa sẽ không thể phục hồi!')),
     icon: "warning",
     showCancelButton: true,
-    confirmButtonText: "Đồng ý",
-    cancelButtonText: "Hủy",
+    confirmButtonText: @json(__('Đồng ý')),
+    cancelButtonText: @json(__('Hủy')),
     reverseButtons: false
     }).then((result) => {
     if (result.isConfirmed) {
@@ -82,7 +82,7 @@ $('a[data-action=menu-delete]').on('click', function () {
         })
         .catch(er => {
             console.log('er',er);
-            toastr.error('Có lỗi xảy ra, không thể xóa');
+            toastr.error(@json(__('Có lỗi xảy ra, không thể xóa')));
         });
     };
     });
@@ -102,12 +102,12 @@ $('.switch-input').on('change', function () {
             },
             success: function (response) {
                 // Hiển thị thông báo thành công bằng Toastr.js
-                toastr.success(response.message || 'Cập nhật thành công!');
+                toastr.success(response.message || @json(__('Cập nhật thành công!')));
                 reloadTable();
             },
             error: function (xhr) {
                 // Hiển thị thông báo lỗi
-                toastr.error(xhr.responseJSON?.message || 'Có lỗi xảy ra, vui lòng thử lại!');
+                toastr.error(xhr.responseJSON?.message || @json(__('Có lỗi xảy ra, vui lòng thử lại!')));
                 reloadTable();
             }
         });

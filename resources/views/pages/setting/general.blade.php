@@ -3,7 +3,7 @@
 @endphp
 @extends('layouts/layoutMaster')
 
-@section('title', 'Cài đặt')
+@section('title', __('Cài đặt'))
 @section('vendor-style')
     {{-- @vite(Theme::asset(['resources/assets/vendor/?.css'])) --}}
 @endsection
@@ -74,7 +74,7 @@
         <div class="col-md-6">
             <div class="card mb-6">
                 <div class="card-header bg-primary d-flex flex-column justify-content-center">
-                    <h5 class="text-white text-uppercase mb-0">Cài đặt chung
+                    <h5 class="text-white text-uppercase mb-0">{{ __('Cài đặt chung') }}
                     </h5>
                 </div>
                 <div class="card-body mt-5">
@@ -82,25 +82,25 @@
                         @csrf
                         @method('put')
                         <div class="row mb-4">
-                            <label class="col-sm-3 col-form-label fw-bold" for="basic-default-name">Tiêu đề trang web</label>
+                            <label class="col-sm-3 col-form-label fw-bold" for="basic-default-name">{{ __('Tiêu đề trang web') }}</label>
                             <div class="col-sm-9">
                                 <input type="text" name="web_title" class="form-control" id="basic-default-name"
-                                    placeholder="Tiêu đề trang web" autocomplete="off"
+                                    placeholder="{{ __('Tiêu đề trang web') }}" autocomplete="off"
                                     value="{{ old('web_title') ?? $option->web_title }}">
                                 <x-input-error :messages="$errors->get('web_title')" class="mt-2" />
                             </div>
                         </div>
                         <div class="row mb-4">
-                            <label class="col-sm-3 col-form-label fw-bold" for="basic-default-name">Dòng mô tả</label>
+                            <label class="col-sm-3 col-form-label fw-bold" for="basic-default-name">{{ __('Dòng mô tả') }}</label>
                             <div class="col-sm-9">
                                 <input type="text" name="web_description" class="form-control" id="basic-default-name"
-                                    placeholder="Dòng mô tả" autocomplete="off"
+                                    placeholder="{{ __('Dòng mô tả') }}" autocomplete="off"
                                     value="{{ old('web_description') ?? $option->web_description }}">
                                 <x-input-error :messages="$errors->get('web_description')" class="mt-2" />
                             </div>
                         </div>
                         <div class="row mb-4">
-                            <label class="col-sm-3 col-form-label fw-bold">Biểu tượng trang web</label>
+                            <label class="col-sm-3 col-form-label fw-bold">{{ __('Biểu tượng trang web') }}</label>
                             <div class="col-sm-9">
                                 <div class="d-flex align-items-center gap-3">
                                     <!-- Hình ảnh preview nằm bên trái -->
@@ -114,7 +114,7 @@
                                     <div>
                                         <button type="button" id="lfm" data-input="thumbnail" data-preview="holder"
                                             class="btn btn-outline-secondary">
-                                            <i class="fa fa-picture-o"></i> Chọn ảnh
+                                            <i class="fa fa-picture-o"></i> {{ __('Chọn ảnh') }}
                                         </button>
                                         <input id="thumbnail" name="web_logo" type="hidden"
                                             value="{{ old('web_logo') ?? $option->web_logo }}">
@@ -125,7 +125,7 @@
                         </div>
 
                         <div class="row mb-4">
-                            <label class="col-sm-3 col-form-label fw-bold" for="web_title_color">Màu tiêu đề</label>
+                            <label class="col-sm-3 col-form-label fw-bold" for="web_title_color">{{ __('Màu tiêu đề') }}</label>
                             <div class="col-sm-9">
                                 <input type="color" name="web_title_color" id="web_title_color"
                                     class="form-control form-control-color w-100"
@@ -177,7 +177,7 @@
                             <div class="col-sm-3">
                             </div>
                             <div class="col-sm-9 text-end">
-                                <button type="submit" class="btn btn-primary waves-effect waves-light">Lưu</button>
+                                <button type="submit" class="btn btn-primary waves-effect waves-light">{{ __('Lưu') }}</button>
                             </div>
                         </div>
                     </form>
@@ -187,10 +187,10 @@
         <!-- Form controls -->
         <div class="col-md-6">
             <div class="card mb-6">
-                <h5 class="card-header">Trung tâm điều khiển</h5>
+                <h5 class="card-header">{{ __('Trung tâm điều khiển') }}</h5>
                 <div class="card-body">
                     <a href="{{ route('setting.general.clear-cache') }}"
-                        class="btn btn-primary waves-effect waves-light">Xóa bộ nhớ đệm</a>
+                        class="btn btn-primary waves-effect waves-light">{{ __('Xóa bộ nhớ đệm') }}</a>
                 </div>
             </div>
         </div>

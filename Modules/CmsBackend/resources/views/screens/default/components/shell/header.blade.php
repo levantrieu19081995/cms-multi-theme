@@ -1,12 +1,12 @@
     <header class="cms-admin-topbar">
-        <a class="cms-admin-brand" href="{{ \Modules\CmsBackend\Support\ModuleUrl::route('cms.trang-chu') }}" aria-label="{{ __('admin.ui.ve_trang_chu_quan_tri') }}">@php($siteLogo = \Modules\CmsBackend\Support\SiteLogo::url())@if($siteLogo)<img src="{{ $siteLogo }}" alt="Logo trang web">@else<img src="{{ asset('assets/img/khuyen-nong-can-tho/admin/logo.png') }}" alt="{{ __('admin.ui.khuyen_nong_can_tho') }}" width="2172" height="724">@endif</a>
+        <a class="cms-admin-brand" href="{{ app(\App\Services\LocaleManager::class)->homeUrl() }}" aria-label="{{ __('admin.ui.ve_trang_chu_quan_tri') }}">@php($siteLogo = \Modules\CmsBackend\Support\SiteLogo::url())@if($siteLogo)<img src="{{ $siteLogo }}" alt="Logo trang web">@else<img src="{{ asset('assets/img/khuyen-nong-can-tho/admin/logo.png') }}" alt="{{ __('admin.ui.khuyen_nong_can_tho') }}" width="2172" height="724">@endif</a>
         <button class="cms-menu-button" type="button" id="cms-menu-button" aria-label="{{ __('admin.ui.mo_hoac_thu_gon_menu') }}" aria-controls="cms-admin-menu" aria-expanded="true"><i class="ri-menu-line" aria-hidden="true"></i></button>
         <div class="cms-admin-search"><i class="ri-search-line" aria-hidden="true"></i><input type="search" id="cms-menu-search" aria-label="{{ __('admin.ui.tim_kiem_chuc_nang_trong_menu') }}" placeholder="{{ __('admin.ui.tim_kiem_chuc_nang') }}" autocomplete="off"></div>
         {{-- Administration language (session + cookie, App\Http\Controllers\LanguageController). Independent of the public-site language. --}}
         {{-- Ẩn khi chức năng "Đa ngôn ngữ" tắt trong Developer Settings: quản trị chỉ còn tiếng Việt. --}}
         @if (\Illuminate\Support\Facades\Route::has('lang.switch') && app(\App\Services\LocaleManager::class)->multilingualEnabled())
             <nav class="cms-admin-lang" aria-label="{{ __('admin.ui.ngon_ngu') }}">
-                @foreach (config('app.available_locales', []) as $adminLocale => $adminLocaleLabel)
+                @foreach (app(\App\Services\LocaleManager::class)->adminLocales() as $adminLocale => $adminLocaleLabel)
                     <a href="{{ route('lang.switch', $adminLocale) }}" lang="{{ $adminLocale }}" title="{{ $adminLocaleLabel }}" @if (app()->getLocale() === $adminLocale) aria-current="true" @endif>{{ strtoupper($adminLocale) }}</a>
                 @endforeach
             </nav>

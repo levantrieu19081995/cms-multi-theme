@@ -10,7 +10,7 @@
   <tbody class="table-border-bottom-0">
       @if (!isset($posts) || $posts->isEmpty())
           <tr>
-              <td colspan="5" class="text-center">Không tìm thấy dữ liệu</td>
+              <td colspan="5" class="text-center">{{ __('Không tìm thấy dữ liệu') }}</td>
           </tr>
       @else
           @foreach ($posts as $index => $post)
@@ -18,8 +18,8 @@
                   <th scope="row" class="text-center">{{ $index + 1 }}</th>
                   <td class="td-thong-tin-bai-viet">
                       <p class="h6"><b><a href="{{ \Modules\CmsBackend\Support\ModuleUrl::route('trang.edit', $post) }}">{{ $post->title }}</a></b></p>
-                      <p><i class="ri-calendar-event-line"></i> {{ $post->published_at ? 'Ngày xuất bản: '.$post->published_at : 'Ngày tạo: '.$post->created_at }}</p>
-                      <p><i class="ri-information-line"></i> Trạng thái:
+                      <p><i class="ri-calendar-event-line"></i> {{ $post->published_at ? __('Ngày xuất bản: ').$post->published_at : __('Ngày tạo: ').$post->created_at }}</p>
+                      <p><i class="ri-information-line"></i> {{ __('Trạng thái:') }}
                           @if ($post->status == App\Enums\PostStatus::DRAFT->value)
                               <span class="badge bg-label-secondary">{{ App\Enums\PostStatus::DRAFT->label() }}</span>
                           @elseif ($post->status == App\Enums\PostStatus::PENDING_APPROVAL->value)
@@ -49,13 +49,13 @@
                                   <i class="ri-eye-line me-2"></i><span>Xem</span>
                               </a>
                               <a href="#" class="dropdown-item">
-                                  <i class="ri-edit-box-line me-2"></i><span>Sửa</span>
+                                  <i class="ri-edit-box-line me-2"></i><span>{{ __('Sửa') }}</span>
                               </a>
                               <a href="javascript:void(0)" class="dropdown-item delete-record"
                                  data-action="menu-delete"
                                  data-id="{{ $post->id }}"
                                  data-route="{{ \Modules\CmsBackend\Support\ModuleUrl::route('trang.destroy', $post) }}">
-                                  <i class="ri-delete-bin-7-line me-2"></i><span>Xóa</span>
+                                  <i class="ri-delete-bin-7-line me-2"></i><span>{{ __('Xóa') }}</span>
                               </a>
                           </div>
                       </div>

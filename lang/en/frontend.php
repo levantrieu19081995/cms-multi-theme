@@ -232,6 +232,7 @@ return [
         'bd2_tien_ich' => 'Utilities',
         'bd2_loi_tat_danh_cho' => 'Shortcuts for',
         'bd2_ten_tieng_anh' => 'South Binh Duong University of Technology',
+        'bd2_ten_truong' => 'Nam Binh Duong University of Technology',
         'bd2_xem_video_gioi_thieu' => 'Watch the SBUT introduction video',
         // bandean-v2: SBUT abbreviation (the *_nbdut keys are still used by the nam-binh-duong theme).
         'bd2_chao_mung_den_voi_sbut' => 'WELCOME TO SBUT',

@@ -24,7 +24,7 @@ return [
         ],
     ],
     'multilingual' => [
-        'name' => 'Multilingual (Vietnamese/English)',
+        'name' => 'Multilingual (Vietnamese/English/Chinese)',
         'description' => 'Lets public content have additional languages: language switcher, translation tabs and fields in administration. When off only Vietnamese remains; translations already entered are kept.',
     ],
 ];
